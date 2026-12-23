@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>아이러브콜택시 | 인천공항 픽업·샌딩 · 전국 장거리 택시 예약</title>
-<meta name="description" content="인천공항 픽업·샌딩, 전국 장거리 택시, VIP·기업 의전 24시간 예약. 하얀색 GN7 그랜저, 아이오닉5, 검정 스타리아, 쏠라티 보유." />
+<meta name="description" content="인천공항 픽업·샌딩, 전국 장거리 택시, VIP·기업 의전 24시간 예약. GN7 그랜저, 아이오닉5, 스타리아, 쏠라티 보유." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,14 +13,14 @@
 --bg-main: #0a0e17;
 --bg-card: #121826;
 --bg-input: #070a10;
---border-subtle: rgba(255, 255, 255, 0.1);
---border-gold: rgba(212, 175, 55, 0.45);
+--border-subtle: rgba(255, 255, 255, 0.12);
+--border-gold: rgba(212, 175, 55, 0.5);
 --gold: #d4af37;
 --gold-light: #e5c158;
 --gold-grad: linear-gradient(135deg, #c5a059 0%, #9b7e46 100%);
 --gold-btn: linear-gradient(135deg, #e5c158 0%, #c9a236 100%);
 --text-main: #f5f7fa;
---text-sub: #a9b3c6;
+--text-sub: #b4beD0;
 --kakao: #fee500;
 --naver: #03c75a;
 --tel: #e04f4f;
@@ -29,28 +29,31 @@
 html { scroll-behavior: smooth; }
 body { font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; background: #05070c; color: var(--text-main); line-height: 1.5; padding-bottom: 88px; }
 .app-wrap { max-width: 520px; margin: 0 auto; background: var(--bg-main); min-height: 100vh; box-shadow: 0 0 40px rgba(0, 0, 0, 0.65); }
-.header { padding: 22px 18px 14px; text-align: center; border-bottom: 1px solid var(--border-subtle); background: radial-gradient(circle at top, rgba(212, 175, 55, 0.14), transparent 70%); }
+.header { padding: 22px 18px 16px; text-align: center; border-bottom: 1px solid var(--border-subtle); background: radial-gradient(circle at top, rgba(212, 175, 55, 0.16), transparent 72%); }
 .brand-title { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; }
 .brand-title span { color: var(--gold-light); }
-.brand-sub { margin-top: 4px; font-size: 13px; color: var(--text-sub); }
+.brand-sub { margin-top: 5px; font-size: 13px; color: var(--text-sub); }
+.trust-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 12px; }
+.trust-badge { font-size: 11.5px; font-weight: 700; color: var(--gold-light); background: rgba(212, 175, 55, 0.1); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 999px; padding: 4px 10px; }
 .section { padding: 18px 16px; }
-.category-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; border: 1px solid var(--border-gold); border-radius: 16px; background: rgba(18, 24, 38, 0.8); margin-bottom: 18px; }
-.cat-btn { background: transparent; border: 1px solid rgba(255, 255, 255, 0.18); color: var(--text-main); border-radius: 12px; padding: 10px 4px; font-size: 12px; font-weight: 700; line-height: 1.25; cursor: pointer; transition: all 0.2s ease; }
+.category-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; border: 1px solid var(--border-gold); border-radius: 16px; background: rgba(18, 24, 38, 0.85); margin-bottom: 18px; }
+.cat-btn { background: transparent; border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text-main); border-radius: 12px; padding: 10px 4px; font-size: 12px; font-weight: 700; line-height: 1.25; cursor: pointer; transition: all 0.2s ease; }
 .cat-btn.active { background: var(--gold-grad); border-color: var(--gold-light); color: #ffffff; box-shadow: 0 4px 12px rgba(197, 160, 89, 0.25); }
-.form-heading { font-size: 20px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.form-heading { font-size: 20px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.form-note { font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px; }
 .sub-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-.sub-btn { background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); color: var(--text-main); border-radius: 12px; padding: 13px 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+.sub-btn { background: transparent; border: 1px solid rgba(255, 255, 255, 0.26); color: var(--text-main); border-radius: 12px; padding: 13px 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
 .sub-btn.active { background: var(--gold-grad); border-color: var(--gold-light); color: #fff; }
 .form-group { margin-bottom: 14px; }
 .form-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #eef1f6; }
-.form-control { width: 100%; background: var(--bg-input); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 13px 14px; color: var(--text-main); font-size: 15px; font-family: inherit; outline: none; }
-.form-control:focus { border-color: var(--gold-light); }
+.form-control { width: 100%; background: var(--bg-input); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 13px 14px; color: var(--text-main); font-size: 15px; font-family: inherit; outline: none; }
+.form-control:focus { border-color: var(--gold-light); box-shadow: 0 0 0 2px rgba(229, 193, 88, 0.16); }
 .form-control::placeholder { color: #6e788c; }
 select.form-control { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e5c158'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; padding-right: 36px; }
 .time-row { display: grid; grid-template-columns: 1.1fr 1fr auto 1fr; gap: 6px; align-items: center; }
 .time-colon { text-align: center; font-weight: 800; font-size: 18px; color: var(--gold-light); }
-.time-preview { margin-top: 8px; font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: 0.5px; }
-.btn-add-carrier { width: 100%; background: var(--bg-input); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff; border-radius: 12px; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.time-preview { margin-top: 8px; font-size: 22px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.4px; }
+.btn-add-carrier { width: 100%; background: var(--bg-input); border: 1px dashed rgba(229, 193, 88, 0.55); color: #ffffff; border-radius: 12px; padding: 12px; font-size: 15px; font-weight: 700; cursor: pointer; }
 .carrier-hint { margin-top: 6px; font-size: 12px; color: var(--text-sub); }
 .carrier-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .carrier-item { display: grid; grid-template-columns: 1fr auto auto auto auto; gap: 6px; align-items: center; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 8px; }
@@ -60,7 +63,8 @@ select.form-control { appearance: none; background-image: url("data:image/svg+xm
 .del-btn { background: transparent; border: none; color: #ff7b7b; font-size: 16px; font-weight: 700; padding: 0 6px; cursor: pointer; }
 .carrier-total { margin-top: 10px; background: #0d1320; border: 1px solid var(--border-subtle); border-radius: 10px; padding: 12px 14px; font-size: 14px; font-weight: 700; color: #e8ecf4; }
 textarea.form-control { min-height: 84px; resize: vertical; }
-.preview-box { background: #06090f; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; margin: 18px 0 14px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; color: #e9edf5; }
+.preview-label { font-size: 13px; font-weight: 700; color: var(--gold-light); margin-top: 16px; }
+.preview-box { background: #06090f; border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px; margin: 8px 0 14px; font-size: 14px; line-height: 1.72; white-space: pre-wrap; word-break: break-word; color: #eef2f8; }
 .action-stack { display: flex; flex-direction: column; gap: 10px; }
 .action-btn { width: 100%; border: none; border-radius: 12px; padding: 14px 16px; font-size: 16px; font-weight: 800; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: transform 0.12s ease; }
 .action-btn:active { transform: scale(0.985); }
@@ -79,7 +83,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 .dot-black { background: #14171d; }
 .fleet-visual .car-icon { font-size: 28px; line-height: 1; margin-bottom: 4px; }
 .fleet-visual .car-tag { font-size: 11px; color: var(--text-sub); }
-.fleet-info { font-size: 12px; color: #d6dce8; margin-bottom: 10px; line-height: 1.4; }
+.fleet-info { font-size: 12px; color: #d6dce8; margin-bottom: 10px; line-height: 1.45; }
 .btn-fleet { width: 100%; border: none; border-radius: 10px; padding: 10px 8px; background: var(--gold-btn); color: #141414; font-size: 13px; font-weight: 800; cursor: pointer; }
 .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .step-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px 12px; text-align: center; }
@@ -100,7 +104,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 .bar-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; }
 .icon-gold { background: var(--gold-btn); color: #111; }
 .icon-kakao { background: var(--kakao); color: #111; }
-.icon-tel { background: #ffffff; color: #111; }
+.icon-tel { background: var(--tel); color: #ffffff; }
 .toast { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); background: rgba(20, 26, 40, 0.96); border: 1px solid var(--gold-light); color: #fff; padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 2000; white-space: nowrap; }
 .toast.show { opacity: 1; }
 </style>
@@ -110,6 +114,11 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 <header class="header">
 <div class="brand-title"><span>아이러브</span>콜택시</div>
 <div class="brand-sub">인천공항 픽업·샌딩 · 전국 장거리 택시 24시간 예약</div>
+<div class="trust-badges">
+<span class="trust-badge">24시간 배차</span>
+<span class="trust-badge">도어투도어 확정요금</span>
+<span class="trust-badge">비흡연 전용 차량</span>
+</div>
 </header>
 
 <section class="section" id="bookingSection">
@@ -121,6 +130,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 </div>
 
 <h2 class="form-heading">📋 <span id="formTitle">공항 예약</span></h2>
+<p class="form-note">입력한 내용이 아래 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요. (심야 시간대 할증 별도 안내)</p>
 
 <div class="sub-toggle">
 <button type="button" class="sub-btn active" id="subBtn1">출국 예약</button>
@@ -175,12 +185,12 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 
 <div class="form-group">
 <label class="form-label" for="depAddr">출발지 주소</label>
-<input type="text" id="depAddr" class="form-control" placeholder="주소 또는 건물명 입력" />
+<input type="text" id="depAddr" class="form-control" placeholder="주소 또는 건물명 입력 (예: 광명역, 자택)" />
 </div>
 
 <div class="form-group">
 <label class="form-label" for="arrAddr">목적지 주소</label>
-<input type="text" id="arrAddr" class="form-control" placeholder="주소 또는 건물명 입력" />
+<input type="text" id="arrAddr" class="form-control" placeholder="주소 또는 건물명 입력 (예: 인천공항 T1/T2)" />
 </div>
 
 <div class="form-group">
@@ -198,22 +208,23 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 
 <div class="form-group">
 <label class="form-label" for="extraNote">추가사항</label>
-<textarea id="extraNote" class="form-control" placeholder="골프백, 유모차 등"></textarea>
+<textarea id="extraNote" class="form-control" placeholder="항공편명, 골프백, 유모차, 카시트 등"></textarea>
 </div>
 
+<div class="preview-label">실시간 예약 요약</div>
 <div class="preview-box" id="summaryBox"></div>
 
 <div class="action-stack">
 <button type="button" class="action-btn btn-copy" id="copyBtn">예약 정보 복사하기</button>
 <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="action-btn btn-kakao">💬 카카오톡 문의하기</a>
-<a href="tel:01021367726" class="action-btn btn-tel">📞 전화 문의하기</a>
-<a href="https://m.blog.naver.com/queen_7726" target="_blank" rel="noopener" class="action-btn btn-naver">b 네이버 블로그 방문하기</a>
+<a href="tel:01021367726" class="action-btn btn-tel">📞 전화 문의하기 (010-2136-7726)</a>
+<a href="https://m.blog.naver.com/queen_7726" target="_blank" rel="noopener" class="action-btn btn-naver">네이버 블로그 보기</a>
 </div>
 </section>
 
 <section class="section" id="fleetSection">
 <h2 class="sec-title">차량안내</h2>
-<p class="sec-desc">편안한 공항 이동, 여정에 맞는 차량을 선택하세요.</p>
+<p class="sec-desc">인원과 수하물 규모에 맞춰 베테랑 기사가 직접 배차합니다.</p>
 <div class="fleet-grid">
 <div class="fleet-card">
 <div>
@@ -263,6 +274,8 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 </section>
 
 <section class="section">
+<h2 class="sec-title">이용절차</h2>
+<p class="sec-desc">예약 접수부터 탑승까지 6단계로 진행됩니다.</p>
 <div class="steps-grid">
 <div class="step-card"><div class="step-num">1단계</div><div class="step-icon">🗓️</div><div class="step-title">예약 접수</div><div class="step-text">출발 날짜와 이동 장소를 알려주세요.</div></div>
 <div class="step-card"><div class="step-num">2단계</div><div class="step-icon">₩</div><div class="step-title">맞춤 차량 및 요금</div><div class="step-text">인원과 짐에 맞는 차량 및 요금을 안내합니다.</div></div>
