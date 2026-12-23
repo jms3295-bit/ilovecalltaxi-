@@ -190,6 +190,39 @@ body {
 .hero-dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--gold-light); background: transparent; padding: 0; cursor: pointer; }
 .hero-dot.active { background: var(--gold-light); }
 
+/* 2열 CTA 버튼 (카카오톡 문의 / 빠른 전화상담) */
+.cta-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cta-pair-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.cta-pair-btn:active { transform: scale(0.98); }
+.cta-pair-btn.kakao {
+  background: #fee500;
+  color: #141414;
+  border: 1px solid #f5d400;
+}
+.cta-pair-btn.tel {
+  background: #0d1424;
+  color: #ffffff;
+  border: 1.5px solid rgba(240, 207, 107, 0.72);
+}
+
 /* 탭 화면 영역 */
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
@@ -308,7 +341,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
   color: #eef2f8;
 }
 
-/* 액션 & 골드-네이비 이미지 배너 버튼 */
+/* 액션 버튼 */
 .action-stack { display: flex; flex-direction: column; gap: 10px; }
 .action-btn {
   width: 100%;
@@ -327,50 +360,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 }
 .action-btn:active { transform: scale(0.985); }
 .btn-copy { background: #ffffff; color: #111111; }
-.btn-kakao { background: var(--kakao); color: #191919; }
-.btn-tel { background: var(--tel); color: #ffffff; }
 .btn-naver { background: var(--naver); color: #ffffff; }
-
-.banner-btn-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-.img-cta-btn {
-  position: relative;
-  display: block;
-  width: 100%;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1.5px solid var(--border-gold);
-  background: linear-gradient(135deg, #162238 0%, #0b111d 100%);
-  text-decoration: none;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-  transition: transform 0.14s ease, border-color 0.2s ease;
-}
-.img-cta-btn:active { transform: scale(0.985); border-color: var(--gold-light); }
-.img-cta-btn img {
-  width: 100%;
-  height: 92px;
-  object-fit: cover;
-  display: block;
-  filter: brightness(0.88) contrast(1.06);
-}
-.img-cta-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(8, 12, 21, 0.86) 0%, rgba(8, 12, 21, 0.35) 55%, rgba(8, 12, 21, 0.88) 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-}
-.img-cta-title { font-size: 15px; font-weight: 800; color: #ffffff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85); }
-.img-cta-badge {
-  font-size: 11px;
-  font-weight: 800;
-  color: #141414;
-  background: var(--gold-btn);
-  padding: 5px 10px;
-  border-radius: 999px;
-  flex-shrink: 0;
-}
 
 /* 차량안내 카드 (골드-네이비 엠블럼 전용) */
 .sec-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
@@ -537,7 +527,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
     </div>
     <div class="topbar-actions">
       <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="top-pill kakao">💬 카카오문의</a>
-      <a href="tel:01021367726" class="top-pill tel">📞 전화문의</a>
+      <a href="tel:01021367726" class="top-pill tel">📞 빠른상담</a>
     </div>
   </header>
 
@@ -689,26 +679,15 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 
       <div class="action-stack">
         <button type="button" class="action-btn btn-copy" id="copyBtn">예약 정보 복사하기</button>
-        <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="action-btn btn-kakao">💬 카카오톡 문의하기</a>
-        <a href="tel:01021367726" class="action-btn btn-tel">📞 전화 문의하기 (010-2136-7726)</a>
+        <div class="cta-pair-grid">
+          <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">
+            카카오톡 문의
+          </a>
+          <a href="tel:01021367726" class="cta-pair-btn tel">
+            빠른 전화상담
+          </a>
+        </div>
         <a href="https://m.blog.naver.com/queen_7726" target="_blank" rel="noopener" class="action-btn btn-naver">네이버 블로그 보기</a>
-      </div>
-
-      <div class="banner-btn-stack">
-        <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="img-cta-btn">
-          <img src="btn-kakao-banner.png" alt="카카오톡 24시간 예약 상담" onerror="this.style.display='none'" />
-          <div class="img-cta-overlay">
-            <span class="img-cta-title">💬 카카오톡 예약·상담</span>
-            <span class="img-cta-badge">24H 바로연결</span>
-          </div>
-        </a>
-        <a href="tel:01021367726" class="img-cta-btn">
-          <img src="btn-tel-banner.png" alt="24시간 전화 예약 상담 010-2136-7726" onerror="this.style.display='none'" />
-          <div class="img-cta-overlay">
-            <span class="img-cta-title">📞 010-2136-7726</span>
-            <span class="img-cta-badge">전화 예약</span>
-          </div>
-        </a>
       </div>
     </section>
   </div>
@@ -771,6 +750,15 @@ textarea.form-control { min-height: 84px; resize: vertical; }
           <button type="button" class="btn-fleet" data-car="쏠라티 대형차량">이 차량 예약하기</button>
         </div>
       </div>
+
+      <div class="cta-pair-grid" style="margin-top: 16px;">
+        <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">
+          카카오톡 문의
+        </a>
+        <a href="tel:01021367726" class="cta-pair-btn tel">
+          빠른 전화상담
+        </a>
+      </div>
     </section>
   </div>
 
@@ -786,6 +774,15 @@ textarea.form-control { min-height: 84px; resize: vertical; }
         <div class="step-card"><div class="step-num">4단계</div><div class="step-icon">👤</div><div class="step-title">기사 배정</div><div class="step-text">이동 일정에 맞는 기사를 연결합니다.</div></div>
         <div class="step-card"><div class="step-num">5단계</div><div class="step-icon">✉️</div><div class="step-title">탑승 안내</div><div class="step-text">출발 전 차량과 만남 장소를 안내합니다.</div></div>
         <div class="step-card"><div class="step-num">6단계</div><div class="step-icon">✈️</div><div class="step-title">픽업 및 이동</div><div class="step-text">약속 장소에서 만나 목적지로 출발합니다.</div></div>
+      </div>
+
+      <div class="cta-pair-grid" style="margin-top: 16px;">
+        <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">
+          카카오톡 문의
+        </a>
+        <a href="tel:01021367726" class="cta-pair-btn tel">
+          빠른 전화상담
+        </a>
       </div>
 
       <footer class="footer">
@@ -806,8 +803,8 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 
 <nav class="bottom-bar">
   <button type="button" class="bar-item" id="bottomBookingBtn"><div class="bar-icon icon-gold">📅</div><span>예약 문의</span></button>
-  <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="bar-item"><div class="bar-icon icon-kakao">💬</div><span>카카오톡 상담</span></a>
-  <a href="tel:01021367726" class="bar-item"><div class="bar-icon icon-tel">📞</div><span>전화 문의</span></a>
+  <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="bar-item"><div class="bar-icon icon-kakao">💬</div><span>카카오톡 문의</span></a>
+  <a href="tel:01021367726" class="bar-item"><div class="bar-icon icon-tel">📞</div><span>빠른 전화상담</span></a>
 </nav>
 
 <div class="toast" id="toast">예약 정보가 복사되었습니다!</div>
