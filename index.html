@@ -32,7 +32,7 @@ body {
   background: radial-gradient(circle at top, #151f33 0%, #05070c 60%);
   color: var(--text-main);
   line-height: 1.5;
-  padding-bottom: 96px;
+  padding-bottom: 88px;
 }
 .app-wrap {
   max-width: 520px;
@@ -48,9 +48,9 @@ body {
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 13px 16px;
   background: linear-gradient(180deg, #11192a 0%, #0b101b 100%);
   border-bottom: 1px solid rgba(229, 193, 88, 0.25);
 }
@@ -65,23 +65,9 @@ body {
   background: #0d1320;
 }
 .brand-box { display: flex; flex-direction: column; }
-.brand-title { font-size: 19px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; line-height: 1.15; }
+.brand-title { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; color: #ffffff; line-height: 1.15; }
 .brand-title span { color: var(--gold-light); }
-.brand-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
-.topbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
-.top-pill {
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 7px 10px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-.top-pill.kakao { background: var(--kakao); color: #191919; }
-.top-pill.tel { background: #172136; color: #ffffff; border: 1px solid var(--border-gold); }
+.brand-sub { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
 
 /* 3화면 메인 탭 */
 .main-tabs {
@@ -453,7 +439,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 .biz-val { color: var(--text-sub); word-break: break-all; }
 .biz-val a { color: var(--text-sub); text-decoration: none; }
 
-/* 하단 고정 바 & 토스트 */
+/* 하단 고정 바 2열 & 토스트 */
 .bottom-bar {
   position: fixed;
   bottom: 0;
@@ -465,7 +451,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
   border-top: 2px solid var(--gold);
   border-radius: 18px 18px 0 0;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   z-index: 1000;
   padding: 8px 0 10px;
   box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.55);
@@ -473,12 +459,11 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 .bar-item { background: transparent; border: none; border-right: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-decoration: none; color: #ffffff; font-size: 13px; font-weight: 700; cursor: pointer; }
 .bar-item:last-child { border-right: none; }
 .bar-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 19px; }
-.icon-gold { background: var(--gold-btn); color: #111; }
 .icon-kakao { background: var(--kakao); color: #111; }
 .icon-tel { background: var(--tel); color: #ffffff; }
 .toast {
   position: fixed;
-  bottom: 98px;
+  bottom: 88px;
   left: 50%;
   transform: translateX(-50%);
   background: rgba(17, 25, 43, 0.96);
@@ -524,10 +509,6 @@ textarea.form-control { min-height: 84px; resize: vertical; }
         <div class="brand-title"><span>아이러브</span>콜택시</div>
         <div class="brand-sub">24시간 공항 픽업·샌딩 · 전국 장거리</div>
       </div>
-    </div>
-    <div class="topbar-actions">
-      <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="top-pill kakao">💬 카카오문의</a>
-      <a href="tel:01021367726" class="top-pill tel">📞 빠른상담</a>
     </div>
   </header>
 
@@ -801,10 +782,9 @@ textarea.form-control { min-height: 84px; resize: vertical; }
   </div>
 </div>
 
-<nav class="bottom-bar">
-  <button type="button" class="bar-item" id="bottomBookingBtn"><div class="bar-icon icon-gold">📅</div><span>예약 문의</span></button>
-  <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="bar-item"><div class="bar-icon icon-kakao">💬</div><span>카카오톡 문의</span></a>
-  <a href="tel:01021367726" class="bar-item"><div class="bar-icon icon-tel">📞</div><span>빠른 전화상담</span></a>
+<nav class="bottom-bar" aria-label="빠른 상담">
+  <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="bar-item"><div class="bar-icon icon-kakao">💬</div><span>카카오톡 상담</span></a>
+  <a href="tel:01021367726" class="bar-item"><div class="bar-icon icon-tel">📞</div><span>전화 문의</span></a>
 </nav>
 
 <div class="toast" id="toast">예약 정보가 복사되었습니다!</div>
@@ -832,10 +812,6 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 
   mainTabBtns.forEach(btn => {
     btn.addEventListener('click', () => switchMainTab(btn.dataset.tab, false));
-  });
-
-  document.getElementById('bottomBookingBtn').addEventListener('click', () => {
-    switchMainTab('booking', true);
   });
 
   // 상단 히어로 슬라이드
