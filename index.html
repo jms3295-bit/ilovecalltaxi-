@@ -10,26 +10,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
 :root {
-  --bg-main: #fbf9f3;
+  --bg-main: #f7f8fa;
   --bg-card: #ffffff;
-  --bg-soft: #f7f3e8;
+  --bg-soft: #eef1f5;
   --bg-input: #ffffff;
-  --border-subtle: #e5dcc8;
-  --border-gold: #cfa953;
-  --gold: #c49b3a;
-  --gold-light: #e8cb7c;
-  --gold-btn: linear-gradient(135deg, #efd37d 0%, #c49935 100%);
-  --navy: #0f1b33;
-  --text-main: #182235;
-  --text-sub: #5c6678;
-  --kakao: #fee500;
+  --border-subtle: #e2e8f0;
+  --border-accent: #cbd5e1;
+  --accent: #16243b;
+  --accent-soft: #94a3b8;
+  --accent-btn: linear-gradient(135deg, #243654 0%, #131d2e 100%);
+  --navy: #131d2e;
+  --text-main: #131d2e;
+  --text-sub: #5b6778;
   --naver: #03c75a;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: radial-gradient(circle at top, #ffffff 0%, #efe9da 65%, #e5dcc7 100%);
+  background: radial-gradient(circle at top, #ffffff 0%, #edf0f5 65%, #e2e8f0 100%);
   color: var(--text-main);
   line-height: 1.5;
   padding-bottom: 76px;
@@ -39,9 +38,9 @@ body {
   margin: 0 auto;
   background: var(--bg-main);
   min-height: 100vh;
-  border-left: 1px solid rgba(196, 155, 58, 0.25);
-  border-right: 1px solid rgba(196, 155, 58, 0.25);
-  box-shadow: 0 0 40px rgba(32, 26, 14, 0.12);
+  border-left: 1px solid rgba(19, 29, 46, 0.12);
+  border-right: 1px solid rgba(19, 29, 46, 0.12);
+  box-shadow: 0 0 40px rgba(19, 29, 46, 0.08);
 }
 
 /* 상단 브랜드 헤더 (로고 없음, 텍스트 전용) */
@@ -55,7 +54,7 @@ body {
   text-align: center;
 }
 .brand-title { font-size: 25px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); line-height: 1.1; }
-.brand-title span { color: #b58927; }
+.brand-title span { color: #334155; }
 .brand-sub { font-size: 12px; color: var(--text-sub); margin-top: 4px; font-weight: 500; }
 
 /* 3화면 메인 탭 */
@@ -64,37 +63,37 @@ body {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   padding: 8px 14px 12px;
-  background: rgba(251, 249, 243, 0.96);
+  background: rgba(247, 248, 250, 0.96);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(196, 155, 58, 0.22);
+  border-bottom: 1px solid var(--border-subtle);
   position: sticky;
   top: 0;
   z-index: 500;
 }
 .main-tab-btn {
   background: #ffffff;
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-accent);
   color: var(--navy);
   border-radius: 11px;
   padding: 10px 6px;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(196, 155, 58, 0.08);
+  box-shadow: 0 2px 6px rgba(19, 29, 46, 0.05);
 }
 .main-tab-btn.active {
-  background: var(--gold-btn);
-  color: #141414;
-  border-color: #c49b3a;
-  box-shadow: 0 4px 12px rgba(196, 155, 58, 0.26);
+  background: var(--accent-btn);
+  color: #ffffff;
+  border-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(19, 29, 46, 0.22);
 }
 
-/* 히어로 슬라이드 (시안 비율·우측 소형 카피·중앙 점·우측 카운터) */
+/* 히어로 슬라이드 */
 .hero-slider {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid var(--border-gold);
-  border-bottom: 1px solid rgba(196, 155, 58, 0.28);
+  border-top: 1px solid var(--border-accent);
+  border-bottom: 1px solid var(--border-subtle);
   background: #0f1b33;
 }
 .hero-track { display: flex; transition: transform 0.45s ease; touch-action: pan-y; }
@@ -140,11 +139,12 @@ body {
   display: inline-block;
   font-size: 7.5px;
   letter-spacing: 0.4px;
-  color: #161c26;
+  color: #ffffff;
   font-weight: 800;
   padding: 2.5px 8px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #efd37d 0%, #c49935 100%);
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+  border: 1px solid rgba(203, 213, 225, 0.45);
   margin-bottom: 5px;
   white-space: nowrap;
 }
@@ -157,7 +157,7 @@ body {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
   white-space: nowrap;
 }
-.hero-headline .accent { color: #efd37d; }
+.hero-headline .accent { color: #cbd5e1; }
 .hero-sub {
   font-size: 9px;
   color: rgba(255, 255, 255, 0.92);
@@ -200,7 +200,7 @@ body {
   align-items: center;
   gap: 7px;
   background: rgba(255, 255, 255, 0.95);
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-accent);
   border-radius: 999px;
   padding: 2px 10px;
   font-size: 11.5px;
@@ -232,29 +232,30 @@ body {
 }
 .cat-btn {
   background: #ffffff;
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-accent);
   color: var(--navy);
   border-radius: 12px;
   padding: 13px 8px;
   font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(32, 26, 14, 0.05);
+  box-shadow: 0 2px 8px rgba(19, 29, 46, 0.05);
   word-break: keep-all;
 }
 .cat-btn.active {
-  background: var(--gold-btn);
-  color: #141414;
-  box-shadow: 0 4px 12px rgba(196, 155, 58, 0.28);
+  background: var(--accent-btn);
+  color: #ffffff;
+  border-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(19, 29, 46, 0.22);
 }
 
 /* 예약 폼 카드 */
 .form-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-accent);
   border-radius: 18px;
   padding: 16px 14px;
-  box-shadow: 0 8px 24px rgba(32, 26, 14, 0.06);
+  box-shadow: 0 8px 24px rgba(19, 29, 46, 0.05);
   overflow: hidden;
 }
 .form-heading { font-size: 17.5px; font-weight: 800; color: var(--navy); margin-bottom: 4px; word-break: keep-all; }
@@ -279,7 +280,7 @@ body {
   font-weight: 800;
   cursor: pointer;
 }
-.sub-btn.active { background: var(--gold-btn); color: #141414; box-shadow: 0 2px 8px rgba(196, 155, 58, 0.24); }
+.sub-btn.active { background: var(--accent-btn); color: #ffffff; box-shadow: 0 2px 8px rgba(19, 29, 46, 0.18); }
 
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .form-group { margin-bottom: 11px; min-width: 0; }
@@ -288,7 +289,7 @@ body {
   width: 100%;
   min-width: 0;
   background: var(--bg-input);
-  border: 1px solid #d9d0bd;
+  border: 1px solid var(--border-accent);
   border-radius: 10px;
   padding: 11px 10px;
   color: var(--text-main);
@@ -296,10 +297,10 @@ body {
   font-family: inherit;
   outline: none;
 }
-.form-control:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(196, 155, 58, 0.16); }
+.form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(22, 36, 59, 0.14); }
 select.form-control {
   appearance: none;
-  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23b58927'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23334155'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 6px center;
   background-size: 16px;
@@ -319,13 +320,13 @@ select.form-control {
   background-position: right 4px center;
   background-size: 14px;
 }
-.time-colon { text-align: center; font-weight: 800; color: #b58927; }
-.time-preview { margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #a87d1c; }
+.time-colon { text-align: center; font-weight: 800; color: #334155; }
+.time-preview { margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #334155; }
 
 .btn-add-carrier {
   width: 100%;
   background: var(--bg-soft);
-  border: 1px dashed var(--border-gold);
+  border: 1px dashed var(--accent-soft);
   color: var(--navy);
   border-radius: 10px;
   padding: 11px 8px;
@@ -345,16 +346,16 @@ select.form-control {
   padding: 6px 8px;
 }
 .carrier-item select { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 7px; padding: 6px; font-size: 12.5px; }
-.qty-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border-gold); background: #ffffff; font-weight: 800; cursor: pointer; }
+.qty-btn { width: 26px; height: 26px; border-radius: 7px; border: 1px solid var(--border-accent); background: #ffffff; font-weight: 800; cursor: pointer; }
 .qty-val { min-width: 18px; text-align: center; font-size: 13px; font-weight: 700; }
 .del-btn { background: transparent; border: none; color: #d64545; font-size: 16px; font-weight: 800; cursor: pointer; }
 .carrier-total { margin-top: 6px; font-size: 12.5px; font-weight: 700; color: var(--text-sub); }
 textarea.form-control { min-height: 70px; resize: vertical; }
 
-.preview-label { font-size: 12.5px; font-weight: 800; color: #a87d1c; margin-top: 12px; }
+.preview-label { font-size: 12.5px; font-weight: 800; color: #334155; margin-top: 12px; }
 .preview-box {
   background: var(--bg-soft);
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-accent);
   border-radius: 12px;
   padding: 13px;
   margin: 5px 0 12px;
@@ -371,7 +372,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   width: 100%;
   background: #ffffff;
   color: var(--navy);
-  border: 1.5px solid var(--border-gold);
+  border: 1.5px solid var(--navy);
   border-radius: 11px;
   padding: 12px;
   font-size: 14.5px;
@@ -398,21 +399,21 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 .fleet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .fleet-card {
   background: #ffffff;
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-accent);
   border-radius: 16px;
   padding: 13px 11px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 6px 16px rgba(32, 26, 14, 0.06);
+  box-shadow: 0 6px 16px rgba(19, 29, 46, 0.05);
 }
-.fleet-badge { font-size: 13.5px; font-weight: 800; color: #a87d1c; margin-bottom: 8px; }
+.fleet-badge { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
 .fleet-emblem-box {
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: 11px;
-  border: 1px solid rgba(196, 155, 58, 0.42);
-  background: radial-gradient(circle at top, #ffffff 0%, #f4efe3 100%);
+  border: 1px solid var(--border-subtle);
+  background: radial-gradient(circle at top, #ffffff 0%, #eef1f5 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -423,11 +424,11 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 .fleet-emblem-svg { width: 54px; height: 54px; display: block; }
 .fleet-emblem-name { font-size: 11px; font-weight: 800; color: var(--navy); }
 .fleet-info { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; line-height: 1.45; }
-.btn-fleet { width: 100%; border: none; border-radius: 10px; padding: 10px 8px; background: var(--gold-btn); color: #141414; font-size: 13px; font-weight: 800; cursor: pointer; }
+.btn-fleet { width: 100%; border: none; border-radius: 10px; padding: 10px 8px; background: var(--accent-btn); color: #ffffff; font-size: 13px; font-weight: 800; cursor: pointer; }
 
 .steps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .step-card { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 15px 11px; text-align: center; }
-.step-num { font-size: 12px; font-weight: 800; color: #a87d1c; margin-bottom: 4px; }
+.step-num { font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 4px; }
 .step-icon { font-size: 20px; margin-bottom: 4px; }
 .step-title { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
 .step-text { font-size: 12px; color: var(--text-sub); word-break: keep-all; }
@@ -436,11 +437,11 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   margin-top: 16px;
   padding: 18px 16px;
   background: #ffffff;
-  border: 1px solid var(--border-gold);
+  border: 1px solid var(--border-accent);
   border-radius: 16px;
 }
 .footer-logo { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 20px; font-weight: 800; color: var(--navy); padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
-.footer-logo span { color: #b58927; }
+.footer-logo span { color: #334155; }
 .biz-row { display: grid; grid-template-columns: 102px 1fr; gap: 10px; font-size: 13px; padding: 4px 0; }
 .biz-key { color: var(--navy); font-weight: 700; border-right: 1px solid var(--border-subtle); padding-right: 8px; }
 .biz-val { color: var(--text-sub); word-break: break-all; }
@@ -455,13 +456,13 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   width: 100%;
   max-width: 520px;
   background: rgba(255, 255, 255, 0.98);
-  border-top: 2px solid var(--border-gold);
+  border-top: 2px solid var(--navy);
   border-radius: 16px 16px 0 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   z-index: 1000;
   padding: 14px 0;
-  box-shadow: 0 -6px 20px rgba(32, 26, 14, 0.1);
+  box-shadow: 0 -6px 20px rgba(19, 29, 46, 0.1);
 }
 .bar-item {
   border-right: 1px solid var(--border-subtle);
@@ -482,7 +483,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   left: 50%;
   transform: translateX(-50%);
   background: var(--navy);
-  border: 1px solid var(--gold-light);
+  border: 1px solid var(--accent-soft);
   color: #ffffff;
   padding: 10px 18px;
   border-radius: 999px;
@@ -500,17 +501,17 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="goldMarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#efd37d" />
-      <stop offset="55%" stop-color="#c49b3a" />
-      <stop offset="100%" stop-color="#8f6c1e" />
+    <linearGradient id="navySilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="55%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
     </linearGradient>
     <g id="ilove-mark-shape">
-      <circle cx="32" cy="32" r="29" fill="#fbf9f3" stroke="url(#goldMarkGrad)" stroke-width="2.5" />
-      <path d="M32 51.5C32 51.5 14 40.3 14 26.8C14 21.1 18.4 17 23.8 17C27.4 17 30.5 18.9 32 21.7C33.5 18.9 36.6 17 40.2 17C45.6 17 50 21.1 50 26.8C50 40.3 32 51.5 32 51.5Z" fill="url(#goldMarkGrad)" />
-      <path d="M23.5 31.5H40.5L38.4 26.8H25.6L23.5 31.5Z" fill="#0f1b33" />
-      <circle cx="27" cy="34.5" r="2.2" fill="#0f1b33" />
-      <circle cx="37" cy="34.5" r="2.2" fill="#0f1b33" />
+      <circle cx="32" cy="32" r="29" fill="#f8fafc" stroke="url(#navySilverGrad)" stroke-width="2.5" />
+      <path d="M32 51.5C32 51.5 14 40.3 14 26.8C14 21.1 18.4 17 23.8 17C27.4 17 30.5 18.9 32 21.7C33.5 18.9 36.6 17 40.2 17C45.6 17 50 21.1 50 26.8C50 40.3 32 51.5 32 51.5Z" fill="url(#navySilverGrad)" />
+      <path d="M23.5 31.5H40.5L38.4 26.8H25.6L23.5 31.5Z" fill="#f8fafc" />
+      <circle cx="27" cy="34.5" r="2.2" fill="#f8fafc" />
+      <circle cx="37" cy="34.5" r="2.2" fill="#f8fafc" />
     </g>
   </defs>
 </svg>
