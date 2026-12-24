@@ -44,29 +44,19 @@ body {
   box-shadow: 0 0 40px rgba(32, 26, 14, 0.12);
 }
 
-/* 상단 브랜드 헤더 */
+/* 상단 브랜드 헤더 (로고 없음, 텍스트 전용) */
 .topbar {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 14px 16px 10px;
+  padding: 16px 16px 10px;
   background: #ffffff;
+  text-align: center;
 }
-.brand-wrap { display: flex; align-items: center; gap: 10px; }
-.brand-mark-sm {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1.5px solid var(--border-gold);
-  background: #ffffff;
-  box-shadow: 0 2px 8px rgba(196, 155, 58, 0.18);
-}
-.brand-box { display: flex; flex-direction: column; }
-.brand-title { font-size: 22px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); line-height: 1.1; }
+.brand-title { font-size: 25px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); line-height: 1.1; }
 .brand-title span { color: #b58927; }
-.brand-sub { font-size: 11.5px; color: var(--text-sub); margin-top: 2px; font-weight: 500; }
+.brand-sub { font-size: 12px; color: var(--text-sub); margin-top: 4px; font-weight: 500; }
 
 /* 3화면 메인 탭 */
 .main-tabs {
@@ -99,84 +89,102 @@ body {
   box-shadow: 0 4px 12px rgba(196, 155, 58, 0.26);
 }
 
-/* 히어로 슬라이드 (4개 박스 제거) */
+/* 히어로 슬라이드 (4개 박스 제거, 노을 활주로 배너 적용) */
 .hero-slider {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid rgba(196, 155, 58, 0.28);
-  background: #f6f2e8;
+  background: #0f1b33;
 }
 .hero-track { display: flex; transition: transform 0.45s ease; touch-action: pan-y; }
-.hero-slide { min-width: 100%; background: linear-gradient(180deg, #f8f5ec 0%, #f1ead9 100%); }
-.hero-photo-wrap {
+.hero-slide {
   position: relative;
-  width: 100%;
+  min-width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #e8e1d1;
+  background: #0f1b33;
 }
 .hero-photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center center;
+  transform: scale(1.28); /* 좌우 세로 글씨 바 자동 크롭 */
   display: block;
 }
-.hero-photo-fade {
+.hero-overlay {
   position: absolute;
-  inset: auto 0 0 0;
-  height: 36%;
-  background: linear-gradient(180deg, rgba(248, 245, 236, 0) 0%, #f6f2e8 100%);
-  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(15, 27, 51, 0.15) 0%, rgba(15, 27, 51, 0.35) 50%, rgba(15, 27, 51, 0.78) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  text-align: right;
+  padding: 16px 18px 34px;
 }
-.hero-body { padding: 6px 16px 10px; }
 .hero-kicker {
   display: inline-block;
-  font-size: 10px;
+  font-size: 9.5px;
   letter-spacing: 0.9px;
-  color: #8f6814;
+  color: #f6e09e;
   font-weight: 800;
   padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(239, 211, 125, 0.42);
-  border: 1px solid rgba(196, 155, 58, 0.45);
-  margin-bottom: 7px;
+  background: rgba(196, 155, 58, 0.32);
+  border: 1px solid rgba(232, 203, 124, 0.65);
+  margin-bottom: 6px;
 }
 .hero-headline {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
   line-height: 1.28;
-  color: var(--navy);
+  color: #ffffff;
   letter-spacing: -0.4px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
-.hero-headline .accent { color: #a87d1c; }
-.hero-sub { font-size: 12.5px; color: var(--text-sub); margin-top: 4px; font-weight: 500; }
+.hero-headline .accent { color: #efd37d; }
+.hero-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 5px;
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+}
 .hero-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 16px 12px;
-  background: #f1ead9;
+  padding: 8px 14px 10px;
+  background: linear-gradient(180deg, rgba(15, 27, 51, 0) 0%, rgba(15, 27, 51, 0.72) 100%);
+  z-index: 5;
 }
 .hero-dots { display: flex; align-items: center; gap: 6px; }
 .hero-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  border: 1.5px solid #b58927;
+  border: 1.5px solid #e8cb7c;
   background: transparent;
   padding: 0;
   cursor: pointer;
 }
-.hero-dot.active { background: #b58927; width: 18px; border-radius: 999px; }
+.hero-dot.active { background: #e8cb7c; width: 16px; border-radius: 999px; }
 .hero-counter-bar {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border-gold);
   border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 12px;
+  padding: 2px 10px;
+  font-size: 11.5px;
   font-weight: 800;
   color: var(--navy);
 }
@@ -430,521 +438,4 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 }
 .footer-logo { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 20px; font-weight: 800; color: var(--navy); padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
 .footer-logo span { color: #b58927; }
-.biz-row { display: grid; grid-template-columns: 102px 1fr; gap: 10px; font-size: 13px; padding: 4px 0; }
-.biz-key { color: var(--navy); font-weight: 700; border-right: 1px solid var(--border-subtle); padding-right: 8px; }
-.biz-val { color: var(--text-sub); word-break: break-all; }
-.biz-val a { color: var(--text-sub); text-decoration: none; }
-
-/* 하단 고정 바 2열 (아이콘 제거, 텍스트만 50:50) */
-.bottom-bar {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 520px;
-  background: rgba(255, 255, 255, 0.98);
-  border-top: 2px solid var(--border-gold);
-  border-radius: 16px 16px 0 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  z-index: 1000;
-  padding: 14px 0;
-  box-shadow: 0 -6px 20px rgba(32, 26, 14, 0.1);
-}
-.bar-item {
-  border-right: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  color: var(--navy);
-  font-size: 15px;
-  font-weight: 800;
-  padding: 2px 8px;
-}
-.bar-item:last-child { border-right: none; }
-
-.toast {
-  position: fixed;
-  bottom: 72px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--navy);
-  border: 1px solid var(--gold-light);
-  color: #ffffff;
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-  z-index: 2000;
-  white-space: nowrap;
-}
-.toast.show { opacity: 1; }
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="goldMarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#efd37d" />
-      <stop offset="55%" stop-color="#c49b3a" />
-      <stop offset="100%" stop-color="#8f6c1e" />
-    </linearGradient>
-    <g id="ilove-mark-shape">
-      <circle cx="32" cy="32" r="29" fill="#fbf9f3" stroke="url(#goldMarkGrad)" stroke-width="2.5" />
-      <path d="M32 51.5C32 51.5 14 40.3 14 26.8C14 21.1 18.4 17 23.8 17C27.4 17 30.5 18.9 32 21.7C33.5 18.9 36.6 17 40.2 17C45.6 17 50 21.1 50 26.8C50 40.3 32 51.5 32 51.5Z" fill="url(#goldMarkGrad)" />
-      <path d="M23.5 31.5H40.5L38.4 26.8H25.6L23.5 31.5Z" fill="#0f1b33" />
-      <circle cx="27" cy="34.5" r="2.2" fill="#0f1b33" />
-      <circle cx="37" cy="34.5" r="2.2" fill="#0f1b33" />
-    </g>
-  </defs>
-</svg>
-
-<div class="app-wrap">
-  <header class="topbar">
-    <div class="brand-wrap">
-      <img src="mark-circle.png" alt="아이러브콜택시 마크" class="brand-mark-sm" onerror="this.style.display='none'" />
-      <div class="brand-box">
-        <div class="brand-title"><span>아이러브</span>콜택시</div>
-        <div class="brand-sub">24시간 공항 픽업·샌딩 · 전국 장거리</div>
-      </div>
-    </div>
-  </header>
-
-  <nav class="main-tabs" aria-label="주요 메뉴">
-    <button type="button" class="main-tab-btn active" data-tab="booking">공항예약</button>
-    <button type="button" class="main-tab-btn" data-tab="fleet">차량안내</button>
-    <button type="button" class="main-tab-btn" data-tab="guide">이용안내</button>
-  </nav>
-
-  <section class="hero-slider" id="heroSlider">
-    <div class="hero-track" id="heroTrack">
-      <div class="hero-slide">
-        <div class="hero-photo-wrap">
-          <img src="hero-showcase.png" alt="GN7 그랜저 택시, 스타리아, 쏠라티" class="hero-photo" />
-          <div class="hero-photo-fade"></div>
-        </div>
-        <div class="hero-body">
-          <div class="hero-kicker">I LOVE CALL TAXI · FIXED FARE</div>
-          <div class="hero-headline">새벽 출발부터 늦은 귀국까지<br><span class="accent">투명한 사전 안내</span></div>
-          <div class="hero-sub">24시간 사전예약 · 전 차량 금연·철저한 소독</div>
-        </div>
-      </div>
-
-      <div class="hero-slide">
-        <div class="hero-photo-wrap">
-          <img src="hero-cheonan.png" alt="전국 장거리 공항 이동" class="hero-photo" />
-          <div class="hero-photo-fade"></div>
-        </div>
-        <div class="hero-body">
-          <div class="hero-kicker">I LOVE CALL TAXI · 24H DISPATCH</div>
-          <div class="hero-headline">전국 어디서나<br><span class="accent">공항까지 편안하게</span></div>
-          <div class="hero-sub">도어투도어 장거리 예약 · 베테랑 기사 배정</div>
-        </div>
-      </div>
-
-      <div class="hero-slide">
-        <div class="hero-photo-wrap">
-          <img src="hero-fare.png" alt="VIP 의전 차량" class="hero-photo" />
-          <div class="hero-photo-fade"></div>
-        </div>
-        <div class="hero-body">
-          <div class="hero-kicker">I LOVE CALL TAXI · VIP FLEET</div>
-          <div class="hero-headline">여행의 시작과 마지막을<br><span class="accent">품격 있게</span></div>
-          <div class="hero-sub">세단·SUV·승합·대형차량 맞춤형 운행</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero-controls">
-      <div class="hero-dots" id="heroDots">
-        <button type="button" class="hero-dot active" aria-label="슬라이드 1"></button>
-        <button type="button" class="hero-dot" aria-label="슬라이드 2"></button>
-        <button type="button" class="hero-dot" aria-label="슬라이드 3"></button>
-      </div>
-      <div class="hero-counter-bar">
-        <button type="button" class="hero-nav-btn" id="heroPrev" aria-label="이전">‹</button>
-        <span id="heroCounter">1 / 3</span>
-        <button type="button" class="hero-nav-btn" id="heroNext" aria-label="다음">›</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 1. 공항예약 탭 -->
-  <div class="tab-panel active" id="tab-booking">
-    <section class="section">
-      <div class="category-tabs">
-        <button type="button" class="cat-btn active" data-cat="인천공항 입국·출국" data-title="공항 예약" data-sub1="출국 예약" data-sub2="입국 예약">인천공항 입국·출국</button>
-        <button type="button" class="cat-btn" data-cat="전국 장거리 예약택시" data-title="전국 장거리 예약택시" data-sub1="편도 예약" data-sub2="왕복 예약">전국 장거리 예약택시</button>
-      </div>
-
-      <div class="form-card">
-        <h2 class="form-heading">📋 <span id="formTitle">공항 예약</span></h2>
-        <p class="form-note">입력한 내용이 아래 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.</p>
-
-        <div class="sub-toggle">
-          <button type="button" class="sub-btn active" id="subBtn1">출국 예약</button>
-          <button type="button" class="sub-btn" id="subBtn2">입국 예약</button>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="custName">예약자 성명</label>
-            <input type="text" id="custName" class="form-control" placeholder="예약자 성명" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="custPhone">연락처</label>
-            <input type="tel" id="custPhone" class="form-control" placeholder="010-0000-0000" />
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="carSelect">차량 선택</label>
-          <select id="carSelect" class="form-control">
-            <option value="3.5 고급세단">3.5 고급세단 (그랜저 GN7 · K8 / 1~4인)</option>
-            <option value="전기차 SUV">전기차 SUV (아이오닉5 · EV6 / 1~4인)</option>
-            <option value="스타리아·카니발">스타리아·카니발 (가족·짐 많은 고객)</option>
-            <option value="쏠라티 대형차량">쏠라티 대형차량 (단체·골프·VIP)</option>
-          </select>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="rideDate">택시 탑승일</label>
-            <input type="date" id="rideDate" class="form-control" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">택시 탑승시간</label>
-            <div class="time-row">
-              <select id="ampm" class="form-control">
-                <option value="오전">오전</option>
-                <option value="오후">오후</option>
-              </select>
-              <select id="hour" class="form-control"></select>
-              <div class="time-colon">:</div>
-              <select id="minute" class="form-control">
-                <option value="00">00</option>
-                <option value="10">10</option>
-                <option value="20">20</option>
-                <option value="30">30</option>
-                <option value="40">40</option>
-                <option value="50">50</option>
-              </select>
-            </div>
-            <div class="time-preview" id="timePreview">오전 06:00</div>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="depAddr">출발지 주소</label>
-            <input type="text" id="depAddr" class="form-control" placeholder="출발지 입력" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="arrAddr">목적지 주소</label>
-            <input type="text" id="arrAddr" class="form-control" placeholder="목적지 입력" />
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="passengers">탑승 인원</label>
-            <select id="passengers" class="form-control"></select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">캐리어 추가</label>
-            <button type="button" class="btn-add-carrier" id="addCarrierBtn">+ 캐리어 추가</button>
-          </div>
-        </div>
-        <div class="carrier-list" id="carrierList"></div>
-        <div class="carrier-total" id="carrierTotal">전체 캐리어 수량 0개</div>
-
-        <div class="form-group" style="margin-top: 10px;">
-          <label class="form-label" for="extraNote">추가사항</label>
-          <textarea id="extraNote" class="form-control" placeholder="항공편명, 골프백, 유모차, 카시트 등"></textarea>
-        </div>
-
-        <div class="preview-label">실시간 예약 요약</div>
-        <div class="preview-box" id="summaryBox"></div>
-
-        <div class="action-stack">
-          <button type="button" class="btn-copy" id="copyBtn">예약 정보 복사하기</button>
-          <div class="cta-pair-grid">
-            <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">카카오톡 문의</a>
-            <a href="tel:01021367726" class="cta-pair-btn tel">빠른 전화상담</a>
-          </div>
-          <a href="https://m.blog.naver.com/queen_7726" target="_blank" rel="noopener" class="btn-naver">네이버 블로그 보기</a>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- 2. 차량안내 탭 -->
-  <div class="tab-panel" id="tab-fleet">
-    <section class="section">
-      <h2 class="sec-title">차량안내</h2>
-      <p class="sec-desc">편안한 공항 이동, 여정에 맞는 차량을 선택하세요.</p>
-      <div class="fleet-grid">
-        <div class="fleet-card">
-          <div>
-            <div class="fleet-badge">3.5 고급세단</div>
-            <div class="fleet-emblem-box">
-              <img src="mark-circle.png" alt="아이러브콜택시 마크" class="fleet-mark-img" onerror="this.parentElement.classList.add('is-fallback')" />
-              <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
-              <div class="fleet-emblem-name">아이러브콜택시</div>
-            </div>
-            <div class="fleet-info">1~4인<br>그랜저 GN7 · K8</div>
-          </div>
-          <button type="button" class="btn-fleet" data-car="3.5 고급세단">이 차량 예약하기</button>
-        </div>
-        <div class="fleet-card">
-          <div>
-            <div class="fleet-badge">전기차 SUV</div>
-            <div class="fleet-emblem-box">
-              <img src="mark-circle.png" alt="아이러브콜택시 마크" class="fleet-mark-img" onerror="this.parentElement.classList.add('is-fallback')" />
-              <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
-              <div class="fleet-emblem-name">아이러브콜택시</div>
-            </div>
-            <div class="fleet-info">1~4인<br>아이오닉5 · EV6</div>
-          </div>
-          <button type="button" class="btn-fleet" data-car="전기차 SUV">이 차량 예약하기</button>
-        </div>
-        <div class="fleet-card">
-          <div>
-            <div class="fleet-badge">스타리아·카니발</div>
-            <div class="fleet-emblem-box">
-              <img src="mark-circle.png" alt="아이러브콜택시 마크" class="fleet-mark-img" onerror="this.parentElement.classList.add('is-fallback')" />
-              <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
-              <div class="fleet-emblem-name">아이러브콜택시</div>
-            </div>
-            <div class="fleet-info">가족·큰 가방 이동<br>여유로운 적재 공간</div>
-          </div>
-          <button type="button" class="btn-fleet" data-car="스타리아·카니발">이 차량 예약하기</button>
-        </div>
-        <div class="fleet-card">
-          <div>
-            <div class="fleet-badge">쏠라티 대형차량</div>
-            <div class="fleet-emblem-box">
-              <img src="mark-circle.png" alt="아이러브콜택시 마크" class="fleet-mark-img" onerror="this.parentElement.classList.add('is-fallback')" />
-              <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
-              <div class="fleet-emblem-name">아이러브콜택시</div>
-            </div>
-            <div class="fleet-info">단체·골프·VIP 의전<br>넓고 쾌적한 실내</div>
-          </div>
-          <button type="button" class="btn-fleet" data-car="쏠라티 대형차량">이 차량 예약하기</button>
-        </div>
-      </div>
-
-      <div class="cta-pair-grid swap-order" style="margin-top: 14px;">
-        <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">카카오톡 문의</a>
-        <a href="tel:01021367726" class="cta-pair-btn tel">빠른 전화상담</a>
-      </div>
-    </section>
-  </div>
-
-  <!-- 3. 이용안내 탭 -->
-  <div class="tab-panel" id="tab-guide">
-    <section class="section">
-      <h2 class="sec-title">이용절차</h2>
-      <p class="sec-desc">예약 접수부터 탑승까지 6단계로 진행됩니다.</p>
-      <div class="steps-grid">
-        <div class="step-card"><div class="step-num">1단계</div><div class="step-icon">🗓️</div><div class="step-title">예약 접수</div><div class="step-text">출발 날짜와 이동 장소를 알려주세요.</div></div>
-        <div class="step-card"><div class="step-num">2단계</div><div class="step-icon">₩</div><div class="step-title">맞춤 차량 및 요금</div><div class="step-text">인원과 짐에 맞는 차량 및 요금을 안내합니다.</div></div>
-        <div class="step-card"><div class="step-num">3단계</div><div class="step-icon">✔️</div><div class="step-title">일정 확정</div><div class="step-text">상담 내용을 확인하고 예약을 확정합니다.</div></div>
-        <div class="step-card"><div class="step-num">4단계</div><div class="step-icon">👤</div><div class="step-title">기사 배정</div><div class="step-text">이동 일정에 맞는 기사를 연결합니다.</div></div>
-        <div class="step-card"><div class="step-num">5단계</div><div class="step-icon">✉️</div><div class="step-title">탑승 안내</div><div class="step-text">출발 전 차량과 만남 장소를 안내합니다.</div></div>
-        <div class="step-card"><div class="step-num">6단계</div><div class="step-icon">✈️</div><div class="step-title">픽업 및 이동</div><div class="step-text">약속 장소에서 만나 목적지로 출발합니다.</div></div>
-      </div>
-
-      <div class="cta-pair-grid swap-order" style="margin-top: 14px;">
-        <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">카카오톡 문의</a>
-        <a href="tel:01021367726" class="cta-pair-btn tel">빠른 전화상담</a>
-      </div>
-
-      <footer class="footer">
-        <div class="footer-logo">
-          <img src="mark-circle.png" alt="아이러브콜택시 마크" class="brand-mark-sm" onerror="this.style.display='none'" />
-          <div><span>아이러브</span>콜택시</div>
-        </div>
-        <div class="biz-row"><div class="biz-key">상호명</div><div class="biz-val">아이러브콜택시</div></div>
-        <div class="biz-row"><div class="biz-key">대표자</div><div class="biz-val">정만수</div></div>
-        <div class="biz-row"><div class="biz-key">사업자등록번호</div><div class="biz-val">130-30-34865</div></div>
-        <div class="biz-row"><div class="biz-key">사업장 주소</div><div class="biz-val">인천광역시 중구 운서동 2851</div></div>
-        <div class="biz-row"><div class="biz-key">대표전화</div><div class="biz-val"><a href="tel:01021367726">010-2136-7726</a></div></div>
-        <div class="biz-row"><div class="biz-key">이메일</div><div class="biz-val"><a href="mailto:jms3295@gmail.com">jms3295@gmail.com</a></div></div>
-      </footer>
-    </section>
-  </div>
-</div>
-
-<nav class="bottom-bar" aria-label="빠른 상담">
-  <a href="http://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="bar-item">카카오톡 상담</a>
-  <a href="tel:01021367726" class="bar-item">전화 문의</a>
-</nav>
-
-<div class="toast" id="toast">예약 정보가 복사되었습니다!</div>
-
-<script>
-(function () {
-  const mainTabBtns = document.querySelectorAll('.main-tab-btn');
-  const tabPanels = {
-    booking: document.getElementById('tab-booking'),
-    fleet: document.getElementById('tab-fleet'),
-    guide: document.getElementById('tab-guide')
-  };
-
-  function switchMainTab(tabName, shouldScroll) {
-    if (!tabPanels[tabName]) return;
-    mainTabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
-    Object.keys(tabPanels).forEach(key => tabPanels[key].classList.toggle('active', key === tabName));
-    if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  mainTabBtns.forEach(btn => btn.addEventListener('click', () => switchMainTab(btn.dataset.tab, false)));
-
-  const heroTrack = document.getElementById('heroTrack');
-  const heroDots = document.querySelectorAll('.hero-dot');
-  const heroCounter = document.getElementById('heroCounter');
-  let heroIdx = 0, heroTimer = null, touchStartX = 0;
-
-  function goHeroSlide(n) {
-    heroIdx = (n + 3) % 3;
-    heroTrack.style.transform = 'translateX(-' + (heroIdx * 100) + '%)';
-    heroDots.forEach((d, i) => d.classList.toggle('active', i === heroIdx));
-    heroCounter.textContent = (heroIdx + 1) + ' / 3';
-  }
-  function startHeroAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => goHeroSlide(heroIdx + 1), 4500); }
-  heroDots.forEach((dot, i) => dot.addEventListener('click', () => { goHeroSlide(i); startHeroAuto(); }));
-  document.getElementById('heroPrev').addEventListener('click', () => { goHeroSlide(heroIdx - 1); startHeroAuto(); });
-  document.getElementById('heroNext').addEventListener('click', () => { goHeroSlide(heroIdx + 1); startHeroAuto(); });
-  heroTrack.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-  heroTrack.addEventListener('touchend', (e) => {
-    const diff = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(diff) > 40) { goHeroSlide(diff < 0 ? heroIdx + 1 : heroIdx - 1); startHeroAuto(); }
-  }, { passive: true });
-  startHeroAuto();
-
-  let currentCategory = '인천공항 입국·출국';
-  let currentSubType = '출국 예약';
-  const formTitle = document.getElementById('formTitle');
-  const subBtn1 = document.getElementById('subBtn1');
-  const subBtn2 = document.getElementById('subBtn2');
-  const catBtns = document.querySelectorAll('.cat-btn');
-  const custName = document.getElementById('custName');
-  const custPhone = document.getElementById('custPhone');
-  const carSelect = document.getElementById('carSelect');
-  const rideDate = document.getElementById('rideDate');
-  const ampm = document.getElementById('ampm');
-  const hour = document.getElementById('hour');
-  const minute = document.getElementById('minute');
-  const timePreview = document.getElementById('timePreview');
-  const depAddr = document.getElementById('depAddr');
-  const arrAddr = document.getElementById('arrAddr');
-  const passengers = document.getElementById('passengers');
-  const extraNote = document.getElementById('extraNote');
-  const addCarrierBtn = document.getElementById('addCarrierBtn');
-  const carrierList = document.getElementById('carrierList');
-  const carrierTotal = document.getElementById('carrierTotal');
-  const summaryBox = document.getElementById('summaryBox');
-  const copyBtn = document.getElementById('copyBtn');
-  const toast = document.getElementById('toast');
-
-  for (let i = 1; i <= 12; i++) {
-    const val = String(i).padStart(2, '0');
-    const opt = document.createElement('option');
-    opt.value = val; opt.textContent = val;
-    if (val === '06') opt.selected = true;
-    hour.appendChild(opt);
-  }
-  for (let i = 1; i <= 12; i++) {
-    const opt = document.createElement('option');
-    opt.value = i + '명'; opt.textContent = i + '명';
-    if (i === 2) opt.selected = true;
-    passengers.appendChild(opt);
-  }
-
-  catBtns.forEach(btn => btn.addEventListener('click', () => {
-    catBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentCategory = btn.dataset.cat;
-    formTitle.textContent = btn.dataset.title;
-    subBtn1.textContent = btn.dataset.sub1;
-    subBtn2.textContent = btn.dataset.sub2;
-    subBtn1.classList.add('active'); subBtn2.classList.remove('active');
-    currentSubType = btn.dataset.sub1;
-    updateSummary();
-  }));
-
-  subBtn1.addEventListener('click', () => { subBtn1.classList.add('active'); subBtn2.classList.remove('active'); currentSubType = subBtn1.textContent; updateSummary(); });
-  subBtn2.addEventListener('click', () => { subBtn2.classList.add('active'); subBtn1.classList.remove('active'); currentSubType = subBtn2.textContent; updateSummary(); });
-
-  addCarrierBtn.addEventListener('click', () => {
-    const row = document.createElement('div');
-    row.className = 'carrier-item';
-    row.innerHTML =
-      '<select class="c-size"><option value="기내용(20인치)">기내용(20인치)</option><option value="중형(24인치)" selected>중형(24인치)</option><option value="대형(28인치)">대형(28인치)</option><option value="특대형">특대형</option></select>' +
-      '<button type="button" class="qty-btn minus">-</button><span class="qty-val">1</span><button type="button" class="qty-btn plus">+</button><button type="button" class="del-btn">×</button>';
-    const sizeSel = row.querySelector('.c-size');
-    const qtySpan = row.querySelector('.qty-val');
-    sizeSel.addEventListener('change', updateSummary);
-    row.querySelector('.minus').addEventListener('click', () => { const n = parseInt(qtySpan.textContent, 10); if (n > 1) { qtySpan.textContent = n - 1; updateSummary(); } });
-    row.querySelector('.plus').addEventListener('click', () => { qtySpan.textContent = parseInt(qtySpan.textContent, 10) + 1; updateSummary(); });
-    row.querySelector('.del-btn').addEventListener('click', () => { row.remove(); updateSummary(); });
-    carrierList.appendChild(row);
-    updateSummary();
-  });
-
-  function updateSummary() {
-    const tStr = ampm.value + ' ' + hour.value + ':' + minute.value;
-    timePreview.textContent = tStr;
-    const rows = carrierList.querySelectorAll('.carrier-item');
-    let totalQty = 0; const details = [];
-    rows.forEach(r => {
-      const sz = r.querySelector('.c-size').value;
-      const qt = parseInt(r.querySelector('.qty-val').textContent, 10);
-      totalQty += qt; details.push(sz + ' ' + qt + '개');
-    });
-    carrierTotal.textContent = '전체 캐리어 수량 ' + totalQty + '개';
-    const carrierStr = details.length ? details.join(', ') + ' (총 ' + totalQty + '개)' : '없음 (0개)';
-    summaryBox.textContent = [
-      '[' + currentCategory + ' / ' + currentSubType + ']', '',
-      '1. 예약자 성명 : ' + custName.value.trim(),
-      '2. 연락처 : ' + custPhone.value.trim(),
-      '3. 차량 선택 : ' + carSelect.value,
-      '4. 탑승 일시 : ' + (rideDate.value || '미정') + ' ' + tStr,
-      '5. 출발지 : ' + depAddr.value.trim(),
-      '6. 목적지 : ' + arrAddr.value.trim(),
-      '7. 탑승 인원 : ' + passengers.value,
-      '8. 캐리어 : ' + carrierStr,
-      '9. 추가사항 : ' + (extraNote.value.trim() || '없음')
-    ].join('\n');
-  }
-
-  [custName, custPhone, carSelect, rideDate, ampm, hour, minute, depAddr, arrAddr, passengers, extraNote].forEach(el => {
-    el.addEventListener('input', updateSummary); el.addEventListener('change', updateSummary);
-  });
-
-  document.querySelectorAll('.btn-fleet').forEach(btn => btn.addEventListener('click', () => {
-    carSelect.value = btn.dataset.car; updateSummary(); switchMainTab('booking', true); showToast(btn.dataset.car + ' 선택됨');
-  }));
-
-  function showToast(msg) { toast.textContent = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2200); }
-
-  copyBtn.addEventListener('click', async () => {
-    const text = summaryBox.textContent;
-    try { await navigator.clipboard.writeText(text); }
-    catch (err) {
-      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
-      ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-    }
-    showToast('예약 정보가 복사되었습니다! 카카오톡에 붙여넣어 주세요.');
-  });
-
-  updateSummary();
-})();
-</script>
-</body>
-</html>
+.biz-row { display: grid; grid-template-columns: 102px 1fr; gap: 10px; font-size: 13
