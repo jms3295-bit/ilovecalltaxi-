@@ -89,12 +89,12 @@ body {
   box-shadow: 0 4px 12px rgba(196, 155, 58, 0.26);
 }
 
-/* 히어로 슬라이드 (4개 박스 제거, 노을 활주로 배너 적용) */
+/* 히어로 슬라이드 (외부 이미지 없이 노을 활주로 그래픽 렌더링) */
 .hero-slider {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid rgba(196, 155, 58, 0.28);
-  background: linear-gradient(135deg, #162442 0%, #2a354d 55%, #0f1b33 100%);
+  background: #0f1b33;
 }
 .hero-track { display: flex; transition: transform 0.45s ease; touch-action: pan-y; }
 .hero-slide {
@@ -104,22 +104,19 @@ body {
   height: 224px;
   overflow: hidden;
 }
-.hero-photo {
+.hero-art {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
   display: block;
 }
-.hero-slide.is-fallback .hero-photo { display: none; }
 .hero-overlay {
   position: relative;
   z-index: 2;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, rgba(15, 27, 51, 0.2) 0%, rgba(15, 27, 51, 0.42) 52%, rgba(15, 27, 51, 0.84) 100%);
+  background: linear-gradient(90deg, rgba(15, 27, 51, 0.12) 0%, rgba(15, 27, 51, 0.45) 50%, rgba(15, 27, 51, 0.86) 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -286,9 +283,22 @@ select.form-control {
   background-size: 16px;
   padding-right: 22px;
 }
-.time-row { display: grid; grid-template-columns: 1fr 1fr auto 1fr; gap: 3px; align-items: center; }
+
+/* 탑승시간 잘림 방지: 전체 폭 그리드 */
+.time-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 12px minmax(0, 1fr);
+  gap: 6px;
+  align-items: center;
+}
+.time-row select.form-control {
+  padding: 11px 20px 11px 8px;
+  font-size: 13.5px;
+  background-position: right 4px center;
+  background-size: 14px;
+}
 .time-colon { text-align: center; font-weight: 800; color: #b58927; }
-.time-preview { margin-top: 5px; font-size: 13.5px; font-weight: 800; color: #a87d1c; }
+.time-preview { margin-top: 6px; font-size: 13.5px; font-weight: 800; color: #a87d1c; }
 
 .btn-add-carrier {
   width: 100%;
@@ -416,10 +426,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   gap: 5px;
   margin-bottom: 9px;
 }
-.fleet-mark-img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--border-gold); }
-.fleet-emblem-svg { width: 54px; height: 54px; display: none; }
-.fleet-emblem-box.is-fallback .fleet-mark-img { display: none; }
-.fleet-emblem-box.is-fallback .fleet-emblem-svg { display: block; }
+.fleet-emblem-svg { width: 54px; height: 54px; display: block; }
 .fleet-emblem-name { font-size: 11px; font-weight: 800; color: var(--navy); }
 .fleet-info { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; line-height: 1.45; }
 .btn-fleet { width: 100%; border: none; border-radius: 10px; padding: 10px 8px; background: var(--gold-btn); color: #141414; font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -504,6 +511,11 @@ textarea.form-control { min-height: 70px; resize: vertical; }
       <stop offset="55%" stop-color="#c49b3a" />
       <stop offset="100%" stop-color="#8f6c1e" />
     </linearGradient>
+    <linearGradient id="sunsetSky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142342" />
+      <stop offset="52%" stop-color="#7c4738" />
+      <stop offset="100%" stop-color="#e39a48" />
+    </linearGradient>
     <g id="ilove-mark-shape">
       <circle cx="32" cy="32" r="29" fill="#fbf9f3" stroke="url(#goldMarkGrad)" stroke-width="2.5" />
       <path d="M32 51.5C32 51.5 14 40.3 14 26.8C14 21.1 18.4 17 23.8 17C27.4 17 30.5 18.9 32 21.7C33.5 18.9 36.6 17 40.2 17C45.6 17 50 21.1 50 26.8C50 40.3 32 51.5 32 51.5Z" fill="url(#goldMarkGrad)" />
@@ -529,7 +541,15 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   <section class="hero-slider" id="heroSlider">
     <div class="hero-track" id="heroTrack">
       <div class="hero-slide">
-        <img src="hero-runway.png" alt="아이러브콜택시 인천공항 노을 활주로 배너" class="hero-photo" onerror="this.closest('.hero-slide').classList.add('is-fallback')" />
+        <svg class="hero-art" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="640" height="300" fill="url(#sunsetSky)" />
+          <circle cx="155" cy="158" r="76" fill="rgba(255,213,138,0.22)" />
+          <polygon points="0,300 640,300 390,175 250,175" fill="#182238" />
+          <line x1="320" y1="180" x2="320" y2="300" stroke="#efd37d" stroke-width="4" stroke-dasharray="18 14" />
+          <circle cx="155" cy="158" r="56" fill="rgba(15,27,51,0.65)" stroke="#efd37d" stroke-width="2.5" />
+          <text x="155" y="152" text-anchor="middle" fill="#efd37d" font-size="16" font-weight="800">ICN</text>
+          <text x="155" y="174" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">24H TAXI</text>
+        </svg>
         <div class="hero-overlay">
           <div class="hero-kicker">I LOVE CALL TAXI · FIXED FARE</div>
           <div class="hero-headline">새벽 출발부터 늦은 귀국까지<br><span class="accent">투명한 사전 안내</span></div>
@@ -538,7 +558,11 @@ textarea.form-control { min-height: 70px; resize: vertical; }
       </div>
 
       <div class="hero-slide">
-        <img src="hero-runway.png" alt="전국 장거리 공항 이동" class="hero-photo" onerror="this.closest('.hero-slide').classList.add('is-fallback')" />
+        <svg class="hero-art" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="640" height="300" fill="url(#sunsetSky)" />
+          <polygon points="0,300 640,300 410,180 230,180" fill="#141e33" />
+          <line x1="320" y1="185" x2="320" y2="300" stroke="#efd37d" stroke-width="4" stroke-dasharray="18 14" />
+        </svg>
         <div class="hero-overlay">
           <div class="hero-kicker">I LOVE CALL TAXI · 24H DISPATCH</div>
           <div class="hero-headline">전국 어디서나<br><span class="accent">공항까지 편안하게</span></div>
@@ -547,7 +571,11 @@ textarea.form-control { min-height: 70px; resize: vertical; }
       </div>
 
       <div class="hero-slide">
-        <img src="hero-runway.png" alt="VIP 의전 차량" class="hero-photo" onerror="this.closest('.hero-slide').classList.add('is-fallback')" />
+        <svg class="hero-art" viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="640" height="300" fill="url(#sunsetSky)" />
+          <polygon points="0,300 640,300 420,182 220,182" fill="#101829" />
+          <line x1="320" y1="185" x2="320" y2="300" stroke="#efd37d" stroke-width="4" stroke-dasharray="18 14" />
+        </svg>
         <div class="hero-overlay">
           <div class="hero-kicker">I LOVE CALL TAXI · VIP FLEET</div>
           <div class="hero-headline">여행의 시작과 마지막을<br><span class="accent">품격 있게</span></div>
@@ -608,31 +636,30 @@ textarea.form-control { min-height: 70px; resize: vertical; }
           </select>
         </div>
 
-        <div class="grid-2">
-          <div class="form-group">
-            <label class="form-label" for="rideDate">택시 탑승일</label>
-            <input type="date" id="rideDate" class="form-control" />
+        <div class="form-group">
+          <label class="form-label" for="rideDate">택시 탑승일</label>
+          <input type="date" id="rideDate" class="form-control" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">택시 탑승시간</label>
+          <div class="time-row">
+            <select id="ampm" class="form-control">
+              <option value="오전">오전</option>
+              <option value="오후">오후</option>
+            </select>
+            <select id="hour" class="form-control"></select>
+            <div class="time-colon">:</div>
+            <select id="minute" class="form-control">
+              <option value="00">00</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="30">30</option>
+              <option value="40">40</option>
+              <option value="50">50</option>
+            </select>
           </div>
-          <div class="form-group">
-            <label class="form-label">택시 탑승시간</label>
-            <div class="time-row">
-              <select id="ampm" class="form-control">
-                <option value="오전">오전</option>
-                <option value="오후">오후</option>
-              </select>
-              <select id="hour" class="form-control"></select>
-              <div class="time-colon">:</div>
-              <select id="minute" class="form-control">
-                <option value="00">00</option>
-                <option value="10">10</option>
-                <option value="20">20</option>
-                <option value="30">30</option>
-                <option value="40">40</option>
-                <option value="50">50</option>
-              </select>
-            </div>
-            <div class="time-preview" id="timePreview">오전 06:00</div>
-          </div>
+          <div class="time-preview" id="timePreview">오전 06:00</div>
         </div>
 
         <div class="grid-2">
@@ -689,7 +716,6 @@ textarea.form-control { min-height: 70px; resize: vertical; }
           <div>
             <div class="fleet-badge">3.5 고급세단</div>
             <div class="fleet-emblem-box">
-              <img src="mark-circle.png" alt="아이러브콜택시 마크" class="fleet-mark-img" onerror="this.parentElement.classList.add('is-fallback')" />
               <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
               <div class="fleet-emblem-name">아이러브콜택시</div>
             </div>
@@ -701,7 +727,6 @@ textarea.form-control { min-height: 70px; resize: vertical; }
           <div>
             <div class="fleet-badge">전기차 SUV</div>
             <div class="fleet-emblem-box">
-              <img src="mark-circle.png" alt="아이러브콜택시 마크" class="fleet-mark-img" onerror="this.parentElement.classList.add('is-fallback')" />
               <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
               <div class="fleet-emblem-name">아이러브콜택시</div>
             </div>
@@ -713,7 +738,6 @@ textarea.form-control { min-height: 70px; resize: vertical; }
           <div>
             <div class="fleet-badge">스타리아·카니발</div>
             <div class="fleet-emblem-box">
-              <img src="mark-circle.png" alt="아이러브콜택시 마크" class="fleet-mark-img" onerror="this.parentElement.classList.add('is-fallback')" />
               <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
               <div class="fleet-emblem-name">아이러브콜택시</div>
             </div>
@@ -725,7 +749,6 @@ textarea.form-control { min-height: 70px; resize: vertical; }
           <div>
             <div class="fleet-badge">쏠라티 대형차량</div>
             <div class="fleet-emblem-box">
-              <img src="mark-circle.png" alt="아이러브콜택시 마크" class="fleet-mark-img" onerror="this.parentElement.classList.add('is-fallback')" />
               <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
               <div class="fleet-emblem-name">아이러브콜택시</div>
             </div>
