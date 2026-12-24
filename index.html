@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>아이러브콜택시 | 인천공항 픽업·샌딩 · 전국 장거리 예약택시</title>
 <meta name="description" content="인천공항 입국·출국, 전국 장거리 예약택시 24시간 상담. 3.5 고급세단, 전기차 SUV, 스타리아·카니발, 쏠라티 대형차량 보유." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +32,7 @@ body {
   background: radial-gradient(circle at top, #ffffff 0%, #efe9da 65%, #e5dcc7 100%);
   color: var(--text-main);
   line-height: 1.5;
-  padding-bottom: 72px;
+  padding-bottom: 76px;
 }
 .app-wrap {
   max-width: 520px;
@@ -94,15 +94,15 @@ body {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid rgba(196, 155, 58, 0.28);
-  background: #0f1b33;
+  background: linear-gradient(135deg, #162442 0%, #2a354d 55%, #0f1b33 100%);
 }
 .hero-track { display: flex; transition: transform 0.45s ease; touch-action: pan-y; }
 .hero-slide {
   position: relative;
-  min-width: 100%;
-  aspect-ratio: 16 / 9;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 224px;
   overflow: hidden;
-  background: #0f1b33;
 }
 .hero-photo {
   position: absolute;
@@ -110,14 +110,16 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
-  transform: scale(1.28); /* 좌우 세로 글씨 바 자동 크롭 */
+  object-position: center;
   display: block;
 }
+.hero-slide.is-fallback .hero-photo { display: none; }
 .hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(15, 27, 51, 0.15) 0%, rgba(15, 27, 51, 0.35) 50%, rgba(15, 27, 51, 0.78) 100%);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(15, 27, 51, 0.2) 0%, rgba(15, 27, 51, 0.42) 52%, rgba(15, 27, 51, 0.84) 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -148,7 +150,7 @@ body {
 .hero-headline .accent { color: #efd37d; }
 .hero-sub {
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
   margin-top: 5px;
   font-weight: 500;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
@@ -180,7 +182,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--border-gold);
   border-radius: 999px;
   padding: 2px 10px;
@@ -378,64 +380,3 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   color: #ffffff;
   text-decoration: none;
   border-radius: 11px;
-  padding: 12px;
-  font-size: 14.5px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* 차량안내 & 이용안내 */
-.sec-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-.sec-desc { font-size: 13px; color: var(--text-sub); margin-bottom: 14px; }
-.fleet-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.fleet-card {
-  background: #ffffff;
-  border: 1px solid var(--border-gold);
-  border-radius: 16px;
-  padding: 13px 11px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 6px 16px rgba(32, 26, 14, 0.06);
-}
-.fleet-badge { font-size: 13.5px; font-weight: 800; color: #a87d1c; margin-bottom: 8px; }
-.fleet-emblem-box {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 11px;
-  border: 1px solid rgba(196, 155, 58, 0.42);
-  background: radial-gradient(circle at top, #ffffff 0%, #f4efe3 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin-bottom: 9px;
-}
-.fleet-mark-img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--border-gold); }
-.fleet-emblem-svg { width: 54px; height: 54px; display: none; }
-.fleet-emblem-box.is-fallback .fleet-mark-img { display: none; }
-.fleet-emblem-box.is-fallback .fleet-emblem-svg { display: block; }
-.fleet-emblem-name { font-size: 11px; font-weight: 800; color: var(--navy); }
-.fleet-info { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; line-height: 1.45; }
-.btn-fleet { width: 100%; border: none; border-radius: 10px; padding: 10px 8px; background: var(--gold-btn); color: #141414; font-size: 13px; font-weight: 800; cursor: pointer; }
-
-.steps-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.step-card { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: 14px; padding: 15px 11px; text-align: center; }
-.step-num { font-size: 12px; font-weight: 800; color: #a87d1c; margin-bottom: 4px; }
-.step-icon { font-size: 20px; margin-bottom: 4px; }
-.step-title { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
-.step-text { font-size: 12px; color: var(--text-sub); word-break: keep-all; }
-
-.footer {
-  margin-top: 16px;
-  padding: 18px 16px;
-  background: #ffffff;
-  border: 1px solid var(--border-gold);
-  border-radius: 16px;
-}
-.footer-logo { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 20px; font-weight: 800; color: var(--navy); padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border-subtle); }
-.footer-logo span { color: #b58927; }
-.biz-row { display: grid; grid-template-columns: 102px 1fr; gap: 10px; font-size: 13
