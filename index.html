@@ -236,10 +236,11 @@ body {
   color: var(--navy);
   border-radius: 12px;
   padding: 13px 8px;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(32, 26, 14, 0.05);
+  word-break: keep-all;
 }
 .cat-btn.active {
   background: var(--gold-btn);
@@ -256,7 +257,7 @@ body {
   box-shadow: 0 8px 24px rgba(32, 26, 14, 0.06);
   overflow: hidden;
 }
-.form-heading { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+.form-heading { font-size: 17.5px; font-weight: 800; color: var(--navy); margin-bottom: 4px; word-break: keep-all; }
 .form-note { font-size: 12px; color: var(--text-sub); margin-bottom: 14px; }
 .sub-toggle {
   display: grid;
@@ -608,12 +609,12 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   <div class="tab-panel active" id="tab-booking">
     <section class="section">
       <div class="category-tabs">
-        <button type="button" class="cat-btn active" data-cat="인천공항 입국·출국" data-title="공항 예약" data-sub1="출국 예약" data-sub2="입국 예약">인천공항 입국·출국</button>
-        <button type="button" class="cat-btn" data-cat="전국 장거리 예약택시" data-title="전국 장거리 예약택시" data-sub1="편도 예약" data-sub2="왕복 예약">전국 장거리 예약택시</button>
+        <button type="button" class="cat-btn active" data-cat="공항 입국.출국 택시예약" data-title="공항 입국.출국 택시예약" data-sub1="출국 예약" data-sub2="입국 예약">공항 입국.출국 택시예약</button>
+        <button type="button" class="cat-btn" data-cat="전국 장거리 택시예약" data-title="전국 장거리 택시예약" data-sub1="편도 예약" data-sub2="왕복 예약">전국 장거리 택시예약</button>
       </div>
 
       <div class="form-card">
-        <h2 class="form-heading">📋 <span id="formTitle">공항 예약</span></h2>
+        <h2 class="form-heading">📋 <span id="formTitle">공항 입국.출국 택시예약</span></h2>
         <p class="form-note">입력한 내용이 아래 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.</p>
 
         <div class="sub-toggle">
@@ -851,7 +852,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   }, { passive: true });
   startHeroAuto();
 
-  let currentCategory = '인천공항 입국·출국';
+  let currentCategory = '공항 입국.출국 택시예약';
   let currentSubType = '출국 예약';
   const formTitle = document.getElementById('formTitle');
   const subBtn1 = document.getElementById('subBtn1');
