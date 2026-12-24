@@ -25,7 +25,7 @@
       font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--ivory);
       color: var(--ink);
-      padding-bottom: 64px;
+      padding-bottom: 68px;
     }
 
     .app {
@@ -35,7 +35,6 @@
       min-height: 100vh;
     }
 
-    /* 상단 헤더 (화이트 배경, 시안 스타일) */
     header.top-nav {
       position: sticky;
       top: 0;
@@ -43,6 +42,7 @@
       background: #ffffff;
       padding: 14px 12px 10px;
       text-align: center;
+      border-bottom: 1px solid #efe6d0;
     }
     .brand-title {
       margin: 0;
@@ -70,10 +70,11 @@
       background: #ffffff;
       color: var(--ink);
       border-radius: 9px;
-      padding: 8px 4px;
+      padding: 9px 4px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .tab-btn.active {
       background: var(--gold-grad);
@@ -82,7 +83,6 @@
       box-shadow: 0 2px 6px rgba(193, 150, 57, 0.28);
     }
 
-    /* 풀블리드 히어로 배너 (좌우 여백 없음, 시안 비율) */
     .hero-box {
       position: relative;
       width: 100%;
@@ -98,10 +98,12 @@
       object-fit: cover;
       object-position: left center;
       display: block;
+      pointer-events: none;
     }
     .hero-shade {
       position: absolute;
       inset: 0;
+      pointer-events: none;
       background: linear-gradient(
         90deg,
         rgba(16, 32, 56, 0.04) 0%,
@@ -126,7 +128,6 @@
       color: #141c29;
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: 0.02em;
       padding: 3px 9px;
       border-radius: 999px;
       margin-bottom: 7px;
@@ -138,14 +139,12 @@
       line-height: 1.32;
       font-weight: 800;
       letter-spacing: -0.03em;
-      word-break: keep-all;
     }
     .hero-copy p {
       margin: 0;
       font-size: 9.5px;
       color: #e4eaf3;
       line-height: 1.3;
-      letter-spacing: -0.02em;
       white-space: nowrap;
     }
     .dots {
@@ -155,33 +154,32 @@
       transform: translateX(-50%);
       display: flex;
       gap: 6px;
-      z-index: 2;
+      z-index: 5;
     }
     .dot {
-      width: 6px;
-      height: 6px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       border: 0;
       padding: 0;
       background: rgba(255, 255, 255, 0.45);
       cursor: pointer;
+      touch-action: manipulation;
     }
-    .dot.active {
-      background: #ffffff;
-    }
+    .dot.active { background: #ffffff; }
     .slide-nav {
       position: absolute;
       right: 10px;
       bottom: 6px;
-      z-index: 2;
+      z-index: 5;
       display: flex;
       align-items: center;
       gap: 4px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--ink);
       border-radius: 999px;
-      padding: 2px 7px;
-      font-size: 10px;
+      padding: 3px 8px;
+      font-size: 11px;
       font-weight: 700;
     }
     .slide-nav button {
@@ -189,18 +187,15 @@
       background: transparent;
       color: var(--ink);
       font-weight: 800;
-      font-size: 11px;
+      font-size: 13px;
       cursor: pointer;
-      padding: 0 2px;
+      padding: 0 4px;
       line-height: 1;
+      touch-action: manipulation;
     }
 
-    /* 본문 여백 */
-    .content {
-      padding: 12px 12px 24px;
-    }
+    .content { padding: 12px 12px 24px; }
 
-    /* 50:50 텍스트 전용 CTA */
     .cta-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -208,19 +203,18 @@
     }
     .cta-btn {
       border-radius: 9px;
-      padding: 10px 6px;
+      padding: 11px 6px;
       font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
-      letter-spacing: -0.02em;
       white-space: nowrap;
+      touch-action: manipulation;
     }
     .cta-primary {
       background: var(--gold-grad);
       color: #161b24;
       border: 1px solid #c59b3e;
-      box-shadow: 0 2px 6px rgba(193, 150, 57, 0.22);
     }
     .cta-secondary {
       background: #ffffff;
@@ -228,23 +222,18 @@
       border: 1px solid #d9bf82;
     }
 
-    /* 예약 카드 */
     .card {
       margin-top: 12px;
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px 12px;
-      box-shadow: 0 2px 10px rgba(16, 32, 56, 0.03);
     }
     .card-title {
       margin: 0 0 10px;
       font-size: 15px;
       font-weight: 800;
       color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
     .mode-switch {
       display: grid;
@@ -258,19 +247,19 @@
     .mode-btn {
       border: 0;
       border-radius: 7px;
-      padding: 8px;
+      padding: 9px;
       font-size: 13px;
       font-weight: 800;
       background: transparent;
       color: var(--ink);
       cursor: pointer;
+      touch-action: manipulation;
     }
     .mode-btn.active {
       background: var(--gold-grad);
       color: #181e28;
     }
 
-    /* 시안형 컴팩트 입력칸 */
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -279,49 +268,46 @@
     .full { grid-column: 1 / -1; }
     .slim-input {
       width: 100%;
-      height: 36px;
+      height: 38px;
       border: 1px solid #d9bf82;
       border-radius: 8px;
       padding: 0 10px;
       background: #fff;
       color: var(--ink);
-      font-size: 12.5px;
+      font-size: 13px;
       outline: none;
     }
-    .slim-input::placeholder { color: #8c939e; }
     .inline-select {
       display: flex;
       align-items: center;
       border: 1px solid #d9bf82;
       border-radius: 8px;
       padding: 0 10px;
-      height: 36px;
+      height: 38px;
       background: #fff;
       gap: 8px;
     }
     .inline-select span {
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--ink);
       white-space: nowrap;
     }
     .inline-select select {
       flex: 1;
       border: 0;
       background: transparent;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
       outline: none;
     }
 
-    /* 분리형 모바일 시간 선택기 */
     .time-wrap {
       display: grid;
       grid-template-columns: 1fr 1fr 8px 1fr;
       align-items: center;
       gap: 2px;
-      height: 36px;
+      height: 38px;
       border: 1px solid #d9bf82;
       border-radius: 8px;
       padding: 0 4px;
@@ -330,7 +316,7 @@
     .time-wrap select {
       border: 0;
       background: transparent;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink);
       text-align: center;
@@ -339,19 +325,18 @@
     }
     .colon {
       text-align: center;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--gold-dark);
     }
 
     .summary-box {
-      padding: 9px 11px;
+      padding: 10px 11px;
       border-radius: 8px;
       background: var(--gold-soft);
       border: 1px solid var(--line);
       font-size: 12px;
-      line-height: 1.45;
-      color: var(--ink);
+      line-height: 1.5;
       white-space: pre-line;
     }
     .submit-row {
@@ -363,17 +348,18 @@
     .btn-kakao {
       border: 0;
       border-radius: 9px;
-      padding: 11px 8px;
+      padding: 12px 8px;
       font-size: 13px;
       font-weight: 800;
       background: #fee500;
       color: #191919;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .btn-call {
       border: 0;
       border-radius: 9px;
-      padding: 11px 8px;
+      padding: 12px 8px;
       font-size: 13px;
       font-weight: 800;
       background: var(--navy);
@@ -383,7 +369,6 @@
       display: block;
     }
 
-    /* 차량 안내 (번호 없음) */
     .fleet-list {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -416,7 +401,6 @@
       line-height: 1.55;
     }
 
-    /* 하단 고정 바 (시안형 화이트 + 구분선 + 아이콘) */
     .bottom-bar {
       position: fixed;
       left: 50%;
@@ -445,10 +429,9 @@
       text-decoration: none;
       cursor: pointer;
       padding: 4px 0;
+      touch-action: manipulation;
     }
-    .bottom-bar button {
-      border-right: 1px solid #e2e5ea;
-    }
+    .bottom-bar button { border-right: 1px solid #e2e5ea; }
     .ico-kakao {
       width: 24px;
       height: 24px;
@@ -472,6 +455,23 @@
       align-items: center;
       justify-content: center;
     }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 74px;
+      transform: translateX(-50%);
+      background: rgba(16, 32, 56, 0.95);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 99;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -480,9 +480,9 @@
       <h1 class="brand-title">아이러브<span>콜택시</span></h1>
       <p class="brand-sub">24시간 공항 픽업·샌딩 · 전국 장거리</p>
       <div class="tabs">
-        <button type="button" class="tab-btn active" onclick="scrollToId('reserve-section', this)">공항예약</button>
-        <button type="button" class="tab-btn" onclick="scrollToId('fleet-section', this)">차량안내</button>
-        <button type="button" class="tab-btn" onclick="scrollToId('guide-section', this)">이용안내</button>
+        <button type="button" class="tab-btn active" data-target="reserve-section">공항예약</button>
+        <button type="button" class="tab-btn" data-target="fleet-section">차량안내</button>
+        <button type="button" class="tab-btn" data-target="guide-section">이용안내</button>
       </div>
     </header>
 
@@ -500,31 +500,31 @@
         </div>
       </div>
       <div class="dots" id="heroDots">
-        <button type="button" class="dot active" onclick="setSlide(0)" aria-label="배너 1"></button>
-        <button type="button" class="dot" onclick="setSlide(1)" aria-label="배너 2"></button>
-        <button type="button" class="dot" onclick="setSlide(2)" aria-label="배너 3"></button>
+        <button type="button" class="dot active" data-slide="0" aria-label="배너 1"></button>
+        <button type="button" class="dot" data-slide="1" aria-label="배너 2"></button>
+        <button type="button" class="dot" data-slide="2" aria-label="배너 3"></button>
       </div>
       <div class="slide-nav">
-        <button type="button" onclick="prevSlide()" aria-label="이전">&lt;</button>
+        <button type="button" id="prevBtn" aria-label="이전">&lt;</button>
         <span id="slideCounter">1 / 3</span>
-        <button type="button" onclick="nextSlide()" aria-label="다음">&gt;</button>
+        <button type="button" id="nextBtn" aria-label="다음">&gt;</button>
       </div>
     </section>
 
     <main class="content">
       <div class="cta-grid">
-        <button type="button" class="cta-btn cta-primary" onclick="setTripMode('출국 예약')">인천공항 입국·출국</button>
-        <button type="button" class="cta-btn cta-secondary" onclick="setTripMode('전국 장거리 예약택시')">전국 장거리 예약택시</button>
+        <button type="button" class="cta-btn cta-primary" data-mode="출국 예약">인천공항 입국·출국</button>
+        <button type="button" class="cta-btn cta-secondary" data-mode="전국 장거리 예약택시">전국 장거리 예약택시</button>
       </div>
 
       <section id="reserve-section" class="card">
         <h3 class="card-title">공항 예약</h3>
         <div class="mode-switch">
-          <button type="button" id="btnDepart" class="mode-btn active" onclick="setTripMode('출국 예약')">출국 예약</button>
-          <button type="button" id="btnArrive" class="mode-btn" onclick="setTripMode('입국 예약')">입국 예약</button>
+          <button type="button" id="btnDepart" class="mode-btn active" data-mode="출국 예약">출국 예약</button>
+          <button type="button" id="btnArrive" class="mode-btn" data-mode="입국 예약">입국 예약</button>
         </div>
 
-        <form id="bookingForm" class="form-grid" oninput="updateSummary()">
+        <form id="bookingForm" class="form-grid">
           <input id="nameInput" class="slim-input" type="text" placeholder="예약자 성명" />
           <input id="phoneInput" class="slim-input" type="tel" placeholder="연락처" />
 
@@ -540,13 +540,13 @@
 
           <input id="dateInput" class="slim-input" type="date" aria-label="택시 탑승일" />
           <div class="time-wrap" aria-label="탑승시간">
-            <select id="ampmSelect" onchange="updateSummary()">
+            <select id="ampmSelect">
               <option value="오전">오전</option>
               <option value="오후">오후</option>
             </select>
-            <select id="hourSelect" onchange="updateSummary()"></select>
+            <select id="hourSelect"></select>
             <span class="colon">:</span>
-            <select id="minSelect" onchange="updateSummary()"></select>
+            <select id="minSelect"></select>
           </div>
 
           <input id="fromInput" class="slim-input" type="text" placeholder="출발지 주소" />
@@ -556,7 +556,7 @@
 
           <div class="summary-box full" id="summaryBox">실시간 예약 요약</div>
           <div class="submit-row full">
-            <button type="button" class="btn-kakao" onclick="copyAndKakao()">카카오톡 문의</button>
+            <button type="button" class="btn-kakao" data-kakao="1">카카오톡 문의</button>
             <a class="btn-call" href="tel:01021367726">빠른 전화상담</a>
           </div>
         </form>
@@ -599,7 +599,7 @@
   </div>
 
   <nav class="bottom-bar" aria-label="고정 상담 바">
-    <button type="button" onclick="copyAndKakao()">
+    <button type="button" data-kakao="1">
       <span class="ico-kakao">TALK</span>카카오톡 상담
     </button>
     <a href="tel:01021367726">
@@ -607,109 +607,169 @@
     </a>
   </nav>
 
+  <div class="toast" id="toastBox"></div>
+
   <script>
-    const slides = [
-      {
-        badge: "I LOVE CALL TAXI · FIXED FARE",
-        title: "새벽 출발부터 늦은 귀국까지<br />투명한 사전 안내",
-        sub: "24시간 사전예약 · 전 차량 금연 · 철저한 소독"
-      },
-      {
-        badge: "INCHEON AIRPORT · 24H",
-        title: "인천공항 T1·T2 맞춤 픽업<br />비행 일정 기준 신속 배차",
-        sub: "출국 샌딩 · 입국 게이트 안내"
-      },
-      {
-        badge: "LONG DISTANCE · VIP",
-        title: "전국 장거리 도어투도어<br />짐 많은 가족도 편안하게",
-        sub: "세단 · SUV · 승합 · 대형차량 보유"
+    (function () {
+      const slides = [
+        {
+          badge: "I LOVE CALL TAXI · FIXED FARE",
+          title: "새벽 출발부터 늦은 귀국까지<br />투명한 사전 안내",
+          sub: "24시간 사전예약 · 전 차량 금연 · 철저한 소독"
+        },
+        {
+          badge: "INCHEON AIRPORT · 24H",
+          title: "인천공항 T1·T2 맞춤 픽업<br />비행 일정 기준 신속 배차",
+          sub: "출국 샌딩 · 입국 게이트 안내"
+        },
+        {
+          badge: "LONG DISTANCE · VIP",
+          title: "전국 장거리 도어투도어<br />짐 많은 가족도 편안하게",
+          sub: "세단 · SUV · 승합 · 대형차량 보유"
+        }
+      ];
+
+      let currentSlide = 0;
+      let tripMode = "출국 예약";
+      let toastTimer = null;
+
+      const hourSel = document.getElementById("hourSelect");
+      const minSel = document.getElementById("minSelect");
+      for (let h = 1; h <= 12; h++) {
+        const opt = document.createElement("option");
+        opt.value = String(h).padStart(2, "0");
+        opt.textContent = h + "시";
+        hourSel.appendChild(opt);
       }
-    ];
+      for (let m = 0; m < 60; m += 5) {
+        const opt = document.createElement("option");
+        opt.value = String(m).padStart(2, "0");
+        opt.textContent = String(m).padStart(2, "0") + "분";
+        minSel.appendChild(opt);
+      }
+      hourSel.value = "06";
+      minSel.value = "00";
 
-    let currentSlide = 0;
-    let tripMode = "출국 예약";
+      function showToast(msg) {
+        const box = document.getElementById("toastBox");
+        box.textContent = msg;
+        box.style.display = "block";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { box.style.display = "none"; }, 2600);
+      }
 
-    const hourSel = document.getElementById("hourSelect");
-    const minSel = document.getElementById("minSelect");
-    for (let h = 1; h <= 12; h++) {
-      const opt = document.createElement("option");
-      opt.value = String(h).padStart(2, "0");
-      opt.textContent = `${h}시`;
-      hourSel.appendChild(opt);
-    }
-    for (let m = 0; m < 60; m += 5) {
-      const opt = document.createElement("option");
-      opt.value = String(m).padStart(2, "0");
-      opt.textContent = `${String(m).padStart(2, "0")}분`;
-      minSel.appendChild(opt);
-    }
-    hourSel.value = "06";
-    minSel.value = "00";
+      function setSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        const s = slides[currentSlide];
+        document.getElementById("heroBadge").textContent = s.badge;
+        document.getElementById("heroTitle").innerHTML = s.title;
+        document.getElementById("heroSub").textContent = s.sub;
+        document.getElementById("slideCounter").textContent = (currentSlide + 1) + " / " + slides.length;
+        document.querySelectorAll("#heroDots .dot").forEach(function (d, i) {
+          d.classList.toggle("active", i === currentSlide);
+        });
+      }
 
-    function setSlide(index) {
-      currentSlide = (index + slides.length) % slides.length;
-      const s = slides[currentSlide];
-      document.getElementById("heroBadge").textContent = s.badge;
-      document.getElementById("heroTitle").innerHTML = s.title;
-      document.getElementById("heroSub").textContent = s.sub;
-      document.getElementById("slideCounter").textContent = `${currentSlide + 1} / ${slides.length}`;
-      document.querySelectorAll("#heroDots .dot").forEach((d, i) => {
-        d.classList.toggle("active", i === currentSlide);
-      });
-    }
-    function nextSlide() { setSlide(currentSlide + 1); }
-    function prevSlide() { setSlide(currentSlide - 1); }
+      function setTripMode(mode, shouldScroll) {
+        tripMode = mode;
+        const isDepart = mode !== "입국 예약";
+        document.getElementById("btnDepart").classList.toggle("active", isDepart);
+        document.getElementById("btnArrive").classList.toggle("active", !isDepart);
+        updateSummary();
+        if (shouldScroll) {
+          const target = document.getElementById("reserve-section");
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
 
-    function setTripMode(mode) {
-      tripMode = mode;
-      const isDepart = mode !== "입국 예약";
-      document.getElementById("btnDepart").classList.toggle("active", isDepart);
-      document.getElementById("btnArrive").classList.toggle("active", !isDepart);
-      updateSummary();
-      document.getElementById("reserve-section").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function scrollToId(id, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function buildSummaryText() {
-      const name = document.getElementById("nameInput").value.trim() || "-";
-      const phone = document.getElementById("phoneInput").value.trim() || "-";
-      const vehicle = document.getElementById("vehicleSelect").value;
-      const date = document.getElementById("dateInput").value || "-";
-      const time = `${document.getElementById("ampmSelect").value} ${hourSel.value}:${minSel.value}`;
-      const from = document.getElementById("fromInput").value.trim() || "-";
-      const to = document.getElementById("toInput").value.trim() || "-";
-      const pax = document.getElementById("paxInput").value || "-";
-      const bag = document.getElementById("bagInput").value || "-";
-      return [
-        `[아이러브콜택시 ${tripMode}]`,
- '성명: ${name} / 연락처: ${phone}',
- `차량: ${차량} / 인원: ${pax}명 / 캐리어: ${bag}개`,
- '일시: ${데이트} ${시간}',
- `경로: ${부터} → ${로.}`
+      function buildSummaryText() {
+        const name = (document.getElementById("nameInput").value || "").trim() || "-";
+        const phone = (document.getElementById("phoneInput").value || "").trim() || "-";
+        const vehicle = document.getElementById("vehicleSelect").value;
+ const date = document.getElementById("날짜 입력") 값 || "-";
+ const time = document.getElementById("ampmSelect").value + "" + hourSel.value + ":" + minSel.value;
+ const from = (document.getElementById("fromInput").값 || ".trim() ||-";
+ const to = (document.getElementById("toInput").값 || ".trim() ||-";
+ const pax = document.getElementById("paxInput") 값 || "-";
+ const bag = document.getElementById("bagInput") 값 || "-";
+        돌아가다 [
+ "[아이러브콜택시 " + trip모드 + "],
+ "성명: " + 이름 + " / 연락처: " + 전화기,
+ "차량: " + vehicle + " / 인원: " + pax + "명 / 캐리어: " + bag + "개",
+ "일시: " + 날짜 + " " + 시간,
+ "경로: " +에서 + " → " + 에서
  join("\n";
-    }
+      }
 
- 기능. 업데이트 요약() {
+      기능. 업데이트 요약() {
  document.getElementById("summaryBox").textContent = 빌드요약 텍스트();
-    }
+      }
 
- 비동기 함수 copyAndKakao() {
+      기능. 요약 복사() {
  const text = buildSummaryText();
- 시도해보기 {
- 내비게이터를 기다립니다. clipboard.텍스트 쓰기;
- alert("예약 요약이 복사되었습니다. 카카오톡 채널 채팅창에 붙여넣어 주세요.");
- } 잡기 (e) {
- 경고(텍스트);
- }
- }
+ 만약 (navigator. clipboard & 내비게이터. clipboard.텍스트 쓰기) {
+ 내비게이터. clipboard.텍스트를 작성합니다.그러면 (함수) {
+ showToast("예약 요약 복사 완료! 카카오톡에 붙여넣으세요.");
+ }). catch(함수) {
+ fallbackCopy(텍스트);
+ });
+        } 또 다른 {
+ fallbackCopy(텍스트);
+        }
+      }
+
+ 기능. 폴백카피(본문) {
+ const ta = document.createElement("텍스트 영역");
+ ta.value = 텍스트;
+ ta.style.position = "고정";
+ ta.style.opacity = "0";
+ document.body.appendChild(타);
+ ta.focus ();
+ ta.선택 ();
+        해라 {
+ document.execCommand("copy");
+ showToast("예약 요약 복사 완료! 카카오톡에 붙여넣으세요.");
+        } 또 만나 (e) {
+ showToast("요약이 갱신되었습니다. 직접 복사해 주세요.");
+        }
+ document.body.removeChild(ta);
+      }
+
+ document.getElementById("prevBtn").addEventListener("클릭", 함수) { setSlide(현재 슬라이드 - 1); };
+ document.getElementById("nextBtn").addEventListener("클릭", 함수) { setSlide(현재 슬라이드 + 1); };
+
+ 문서.쿼리SelectorAll("#heroDots .dot").각각에 대해 (함수(점) {
+ dot.addEventListener("클릭", 함수) {
+ setSlide(Number(dot.getAttribute("data-slide"));
+ });
+ });
+
+ 문서.쿼리SelectorAll(".tab-btn").각각에 대해 (함수 (btn)) {
+ btn.addEventListener("클릭", 함수) {
+ 문서.쿼리SelectorAll(".tab-btn").각각에 대해 (함수 (b) { b.classList.remove("활성"); });
+ btn.classList.add("활성");
+ const target = document.getElementById(btn.getAttribute("data-target");
+ 만약 (target) target.scrollIntoView({ 동작: "매끄러움", 차단: "시작" });
+ });
+ });
+
+ 문서.querySelectorAll("[데이터 모드]]". 각(함수(btn)) {
+ btn.addEventListener("클릭", 함수) {
+ constisCta = btn.classList.contains("cta-btn");
+ setTripMode(btn.getAttribute("데이터 모드"), isCta);
+ });
+ });
+
+ 문서.쿼리SelectorAll("[data-kakao]").각각에 대해 (함수 (btn)) {
+ btn.addEventListener("클릭", copySummary);
+ });
+
+ document.getElementById("예약 양식").addEventListener("입력", updateSummary);
+ document.getElementById("예약 양식").addEventListener("변경", 업데이트 요약);
 
  업데이트 요약();
- setInterval(다음 슬라이드, 5000);
+ setInterval(함수) { setSlide(전류 슬라이드 + 1); }, 5000);
+ })();
  </대본>
 </몸>
 </HTML>
