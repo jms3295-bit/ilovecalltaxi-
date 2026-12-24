@@ -365,7 +365,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   color: var(--navy);
 }
 
-/* 액션 버튼 & 50:50 텍스트 전용 2열 CTA */
+/* 액션 버튼 */
 .action-stack { display: flex; flex-direction: column; gap: 9px; width: 100%; }
 .btn-copy {
   width: 100%;
@@ -378,34 +378,6 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   font-weight: 800;
   cursor: pointer;
 }
-.cta-pair-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 9px;
-  width: 100%;
-}
-.cta-pair-grid.swap-order .cta-pair-btn.kakao { order: 2; }
-.cta-pair-grid.swap-order .cta-pair-btn.tel { order: 1; }
-.cta-pair-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-width: 0;
-  min-height: 50px;
-  padding: 12px 8px;
-  border-radius: 11px;
-  font-size: 14.5px;
-  font-weight: 800;
-  text-decoration: none;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 4px 12px rgba(15, 27, 51, 0.1);
-}
-.cta-pair-btn.kakao { background: #fee500; color: #141414; border: 1px solid #eccf00; }
-.cta-pair-btn.tel { background: var(--navy); color: #ffffff; border: 1.5px solid #cfa953; }
 .btn-naver {
   width: 100%;
   background: var(--naver);
@@ -703,10 +675,6 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 
         <div class="action-stack">
           <button type="button" class="btn-copy" id="copyBtn">예약 정보 복사하기</button>
-          <div class="cta-pair-grid">
-            <a href="https://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">카카오톡 문의</a>
-            <a href="tel:01021367726" class="cta-pair-btn tel">빠른 전화상담</a>
-          </div>
           <a href="https://m.blog.naver.com/queen_7726" target="_blank" rel="noopener" class="btn-naver">네이버 블로그 보기</a>
         </div>
       </div>
@@ -764,11 +732,6 @@ textarea.form-control { min-height: 70px; resize: vertical; }
           <button type="button" class="btn-fleet" data-car="쏠라티 대형차량">이 차량 예약하기</button>
         </div>
       </div>
-
-      <div class="cta-pair-grid swap-order" style="margin-top: 14px;">
-        <a href="https://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">카카오톡 문의</a>
-        <a href="tel:01021367726" class="cta-pair-btn tel">빠른 전화상담</a>
-      </div>
     </section>
   </div>
 
@@ -784,11 +747,6 @@ textarea.form-control { min-height: 70px; resize: vertical; }
         <div class="step-card"><div class="step-num">4단계</div><div class="step-icon">👤</div><div class="step-title">기사 배정</div><div class="step-text">이동 일정에 맞는 기사를 연결합니다.</div></div>
         <div class="step-card"><div class="step-num">5단계</div><div class="step-icon">✉️</div><div class="step-title">탑승 안내</div><div class="step-text">출발 전 차량과 만남 장소를 안내합니다.</div></div>
         <div class="step-card"><div class="step-num">6단계</div><div class="step-icon">✈️</div><div class="step-title">픽업 및 이동</div><div class="step-text">약속 장소에서 만나 목적지로 출발합니다.</div></div>
-      </div>
-
-      <div class="cta-pair-grid swap-order" style="margin-top: 14px;">
-        <a href="https://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="cta-pair-btn kakao">카카오톡 문의</a>
-        <a href="tel:01021367726" class="cta-pair-btn tel">빠른 전화상담</a>
       </div>
 
       <footer class="footer">
