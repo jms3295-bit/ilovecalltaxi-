@@ -19,7 +19,6 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -66,6 +65,7 @@
     }
     .tab-btn {
       appearance: none;
+      -webkit-appearance: none;
       border: 1px solid #d9bf82;
       background: #ffffff;
       color: var(--ink);
@@ -154,7 +154,7 @@
       transform: translateX(-50%);
       display: flex;
       gap: 6px;
-      z-index: 5;
+      z-index: 10;
     }
     .dot {
       width: 8px;
@@ -171,7 +171,7 @@
       position: absolute;
       right: 10px;
       bottom: 6px;
-      z-index: 5;
+      z-index: 10;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -202,6 +202,8 @@
       gap: 8px;
     }
     .cta-btn {
+      appearance: none;
+      -webkit-appearance: none;
       border-radius: 9px;
       padding: 11px 6px;
       font-size: 13px;
@@ -228,6 +230,7 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px 12px;
+      scroll-margin-top: 122px;
     }
     .card-title {
       margin: 0 0 10px;
@@ -245,6 +248,8 @@
       margin-bottom: 10px;
     }
     .mode-btn {
+      appearance: none;
+      -webkit-appearance: none;
       border: 0;
       border-radius: 7px;
       padding: 9px;
@@ -346,6 +351,8 @@
       margin-top: 2px;
     }
     .btn-kakao {
+      appearance: none;
+      -webkit-appearance: none;
       border: 0;
       border-radius: 9px;
       padding: 12px 8px;
@@ -461,7 +468,7 @@
       left: 50%;
       bottom: 74px;
       transform: translateX(-50%);
-      background: rgba(16, 32, 56, 0.95);
+      background: rgba(16, 32, 56, 0.96);
       color: #fff;
       padding: 10px 14px;
       border-radius: 10px;
@@ -471,12 +478,13 @@
       display: none;
       max-width: 90%;
       text-align: center;
+      white-space: pre-line;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="top-nav">
+    <header class="top-nav" id="topNav">
       <h1 class="brand-title">아이러브<span>콜택시</span></h1>
       <p class="brand-sub">24시간 공항 픽업·샌딩 · 전국 장거리</p>
       <div class="tabs">
@@ -524,7 +532,7 @@
           <button type="button" id="btnArrive" class="mode-btn" data-mode="입국 예약">입국 예약</button>
         </div>
 
-        <form id="bookingForm" class="form-grid">
+        <form id="bookingForm" class="form-grid" onsubmit="return false;">
           <input id="nameInput" class="slim-input" type="text" placeholder="예약자 성명" />
           <input id="phoneInput" class="slim-input" type="tel" placeholder="연락처" />
 
@@ -611,7 +619,7 @@
 
   <script>
     (function () {
-      const slides = [
+      var slides = [
         {
           badge: "I LOVE CALL TAXI · FIXED FARE",
           title: "새벽 출발부터 늦은 귀국까지<br />투명한 사전 안내",
@@ -629,29 +637,29 @@
         }
       ];
 
-      let currentSlide = 0;
-      let tripMode = "출국 예약";
-      let toastTimer = null;
+      var currentSlide = 0;
+      var tripMode = "출국 예약";
+      var toastTimer = null;
 
-      const hourSel = document.getElementById("hourSelect");
-      const minSel = document.getElementById("minSelect");
-      for (let h = 1; h <= 12; h++) {
-        const opt = document.createElement("option");
-        opt.value = String(h).padStart(2, "0");
-        opt.textContent = h + "시";
-        hourSel.appendChild(opt);
+      var hourSel = document.getElementById("hourSelect");
+      var minSel = document.getElementById("minSelect");
+      for (var h = 1; h <= 12; h++) {
+        var optH = document.createElement("option");
+        optH.value = String(h).padStart(2, "0");
+        optH.textContent = h + "시";
+        hourSel.appendChild(optH);
       }
-      for (let m = 0; m < 60; m += 5) {
-        const opt = document.createElement("option");
-        opt.value = String(m).padStart(2, "0");
-        opt.textContent = String(m).padStart(2, "0") + "분";
-        minSel.appendChild(opt);
+      for (var m = 0; m < 60; m += 5) {
+        var optM = document.createElement("option");
+        optM.value = String(m).padStart(2, "0");
+        optM.textContent = String(m).padStart(2, "0") + "분";
+        minSel.appendChild(optM);
       }
       hourSel.value = "06";
       minSel.value = "00";
 
       function showToast(msg) {
-        const box = document.getElementById("toastBox");
+        var box = document.getElementById("toastBox");
         box.textContent = msg;
         box.style.display = "block";
         clearTimeout(toastTimer);
@@ -660,116 +668,132 @@
 
       function setSlide(index) {
         currentSlide = (index + slides.length) % slides.length;
-        const s = slides[currentSlide];
+        var s = slides[currentSlide];
         document.getElementById("heroBadge").textContent = s.badge;
         document.getElementById("heroTitle").innerHTML = s.title;
         document.getElementById("heroSub").textContent = s.sub;
         document.getElementById("slideCounter").textContent = (currentSlide + 1) + " / " + slides.length;
-        document.querySelectorAll("#heroDots .dot").forEach(function (d, i) {
-          d.classList.toggle("active", i === currentSlide);
-        });
+        var dots = document.querySelectorAll("#heroDots .dot");
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle("active", i === currentSlide);
+        }
+      }
+
+      function scrollToSection(id) {
+        var target = document.getElementById(id);
+        var nav = document.getElementById("topNav");
+        if (!target) return;
+        var navH = nav ? nav.offsetHeight : 110;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - navH - 8;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
 
       function setTripMode(mode, shouldScroll) {
         tripMode = mode;
-        const isDepart = mode !== "입국 예약";
+        var isDepart = mode !== "입국 예약";
         document.getElementById("btnDepart").classList.toggle("active", isDepart);
         document.getElementById("btnArrive").classList.toggle("active", !isDepart);
         updateSummary();
-        if (shouldScroll) {
-          const target = document.getElementById("reserve-section");
-          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
+        if (shouldScroll) scrollToSection("reserve-section");
       }
 
       function buildSummaryText() {
-        const name = (document.getElementById("nameInput").value || "").trim() || "-";
-        const phone = (document.getElementById("phoneInput").value || "").trim() || "-";
-        const vehicle = document.getElementById("vehicleSelect").value;
- const date = document.getElementById("날짜 입력") 값 || "-";
- const time = document.getElementById("ampmSelect").value + "" + hourSel.value + ":" + minSel.value;
- const from = (document.getElementById("fromInput").값 || ".trim() ||-";
- const to = (document.getElementById("toInput").값 || ".trim() ||-";
- const pax = document.getElementById("paxInput") 값 || "-";
- const bag = document.getElementById("bagInput") 값 || "-";
-        돌아가다 [
- "[아이러브콜택시 " + trip모드 + "],
- "성명: " + 이름 + " / 연락처: " + 전화기,
- "차량: " + vehicle + " / 인원: " + pax + "명 / 캐리어: " + bag + "개",
- "일시: " + 날짜 + " " + 시간,
- "경로: " +에서 + " → " + 에서
- join("\n";
+        var name = (document.getElementById("nameInput").value || "").trim() || "-";
+        var phone = (document.getElementById("phoneInput").value || "").trim() || "-";
+        var vehicle = document.getElementById("vehicleSelect").value;
+        var date = document.getElementById("dateInput").value || "-";
+        var time = document.getElementById("ampmSelect").value + " " + hourSel.value + ":" + minSel.value;
+        var from = (document.getElementById("fromInput").value || "").trim() || "-";
+        var to = (document.getElementById("toInput").value || "").trim() || "-";
+        var pax = document.getElementById("paxInput").value || "-";
+        var bag = document.getElementById("bagInput").value || "-";
+        return [
+          "[아이러브콜택시 " + tripMode + "]",
+          "성명: " + name + " / 연락처: " + phone,
+          "차량: " + vehicle + " / 인원: " + pax + "명 / 캐리어: " + bag + "개",
+          "일시: " + date + " " + time,
+          "경로: " + from + " → " + to
+        ].join("\n");
       }
 
-      기능. 업데이트 요약() {
- document.getElementById("summaryBox").textContent = 빌드요약 텍스트();
+      function updateSummary() {
+        document.getElementById("summaryBox").textContent = buildSummaryText();
       }
 
-      기능. 요약 복사() {
- const text = buildSummaryText();
- 만약 (navigator. clipboard & 내비게이터. clipboard.텍스트 쓰기) {
- 내비게이터. clipboard.텍스트를 작성합니다.그러면 (함수) {
- showToast("예약 요약 복사 완료! 카카오톡에 붙여넣으세요.");
- }). catch(함수) {
- fallbackCopy(텍스트);
- });
-        } 또 다른 {
- fallbackCopy(텍스트);
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("예약 요약 복사 완료! 카카오톡에 붙여넣으세요.");
+        } catch (e) {
+          showToast("요약이 갱신되었습니다. 직접 복사해 주세요.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function copySummary() {
+        var text = buildSummaryText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("예약 요약 복사 완료! 카카오톡에 붙여넣으세요.");
+          }, function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
         }
       }
 
- 기능. 폴백카피(본문) {
- const ta = document.createElement("텍스트 영역");
- ta.value = 텍스트;
- ta.style.position = "고정";
- ta.style.opacity = "0";
- document.body.appendChild(타);
- ta.focus ();
- ta.선택 ();
-        해라 {
- document.execCommand("copy");
- showToast("예약 요약 복사 완료! 카카오톡에 붙여넣으세요.");
-        } 또 만나 (e) {
- showToast("요약이 갱신되었습니다. 직접 복사해 주세요.");
-        }
- document.body.removeChild(ta);
+      document.getElementById("prevBtn").addEventListener("click", function () { setSlide(currentSlide - 1); });
+      document.getElementById("nextBtn").addEventListener("click", function () { setSlide(currentSlide + 1); });
+
+      var dotButtons = document.querySelectorAll("#heroDots .dot");
+      for (var d = 0; d < dotButtons.length; d++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            setSlide(Number(btn.getAttribute("data-slide")));
+          });
+        })(dotButtons[d]);
       }
 
- document.getElementById("prevBtn").addEventListener("클릭", 함수) { setSlide(현재 슬라이드 - 1); };
- document.getElementById("nextBtn").addEventListener("클릭", 함수) { setSlide(현재 슬라이드 + 1); };
+      var tabButtons = document.querySelectorAll(".tab-btn");
+      for (var t = 0; t < tabButtons.length; t++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            for (var k = 0; k < tabButtons.length; k++) tabButtons[k].classList.remove("active");
+            btn.classList.add("active");
+            scrollToSection(btn.getAttribute("data-target"));
+          });
+        })(tabButtons[t]);
+      }
 
- 문서.쿼리SelectorAll("#heroDots .dot").각각에 대해 (함수(점) {
- dot.addEventListener("클릭", 함수) {
- setSlide(Number(dot.getAttribute("data-slide"));
- });
- });
+      var modeButtons = document.querySelectorAll("[data-mode]");
+      for (var mIdx = 0; mIdx < modeButtons.length; mIdx++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            setTripMode(btn.getAttribute("data-mode"), btn.classList.contains("cta-btn"));
+          });
+        })(modeButtons[mIdx]);
+      }
 
- 문서.쿼리SelectorAll(".tab-btn").각각에 대해 (함수 (btn)) {
- btn.addEventListener("클릭", 함수) {
- 문서.쿼리SelectorAll(".tab-btn").각각에 대해 (함수 (b) { b.classList.remove("활성"); });
- btn.classList.add("활성");
- const target = document.getElementById(btn.getAttribute("data-target");
- 만약 (target) target.scrollIntoView({ 동작: "매끄러움", 차단: "시작" });
- });
- });
+      var kakaoButtons = document.querySelectorAll("[data-kakao]");
+      for (var c = 0; c < kakaoButtons.length; c++) {
+        kakaoButtons[c].addEventListener("click", copySummary);
+      }
 
- 문서.querySelectorAll("[데이터 모드]]". 각(함수(btn)) {
- btn.addEventListener("클릭", 함수) {
- constisCta = btn.classList.contains("cta-btn");
- setTripMode(btn.getAttribute("데이터 모드"), isCta);
- });
- });
+      var form = document.getElementById("bookingForm");
+      form.addEventListener("input", updateSummary);
+      form.addEventListener("change", updateSummary);
 
- 문서.쿼리SelectorAll("[data-kakao]").각각에 대해 (함수 (btn)) {
- btn.addEventListener("클릭", copySummary);
- });
-
- document.getElementById("예약 양식").addEventListener("입력", updateSummary);
- document.getElementById("예약 양식").addEventListener("변경", 업데이트 요약);
-
- 업데이트 요약();
- setInterval(함수) { setSlide(전류 슬라이드 + 1); }, 5000);
- })();
- </대본>
-</몸>
-</HTML>
+      updateSummary();
+      setInterval(function () { setSlide(currentSlide + 1); }, 5000);
+    })();
+  </script>
+</body>
+</html>
