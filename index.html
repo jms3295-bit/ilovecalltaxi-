@@ -651,7 +651,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 
       <div class="form-card">
         <h2 class="form-heading">📋 <span id="formTitle">공항 입국.출국 택시예약</span></h2>
-        <p class="form-note" id="formNote">입력한 내용이 아래 한국어 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.</p>
+        <p class="form-note" id="formNote">입력한 내용이 아래 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.</p>
 
         <div class="sub-toggle">
           <button type="button" class="sub-btn active" id="subBtn1">출국 예약</button>
@@ -734,7 +734,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
           <textarea id="extraNote" class="form-control" placeholder="항공편명, 골프백, 유모차, 카시트 등"></textarea>
         </div>
 
-        <div class="preview-label" id="previewLabel">실시간 예약 요약 (한국어 고정)</div>
+        <div class="preview-label" id="previewLabel">실시간 예약 요약</div>
         <div class="preview-box" id="summaryBox"></div>
 
         <div class="action-stack">
@@ -899,17 +899,30 @@ textarea.form-control { min-height: 70px; resize: vertical; }
       heroS3: '세단·SUV·승합·대형차량 맞춤형 운행',
       catAirport: '공항 입국.출국 택시예약', catLong: '전국 장거리 택시예약',
       subAirport: ['출국 예약', '입국 예약'], subLong: ['편도 예약', '왕복 예약'],
-      formNote: '입력한 내용이 아래 한국어 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.',
+      formNote: '입력한 내용이 아래 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.',
       lblName: '예약자 성명', phName: '예약자 성명',
       lblPhone: '연락처', phPhone: '010-0000-0000',
       lblCar: '차량 선택', lblDate: '택시 탑승일', lblTime: '택시 탑승시간',
+      ampm: ['오전', '오후'],
+      carOptions: [
+        '3.5 고급세단 (그랜저 GN7 · K8 / 1~4인)',
+        '전기차 SUV (아이오닉5 · EV6 / 1~4인)',
+        '스타리아·카니발 (가족·짐 많은 고객)',
+        '쏠라티 대형차량 (단체·골프·VIP)'
+      ],
+      carShort: ['3.5 고급세단', '전기차 SUV', '스타리아·카니발', '쏠라티 대형차량'],
+      passengerUnit: (n) => n + '명',
+      carrierSizes: ['기내용(20인치)', '중형(24인치)', '대형(28인치)', '특대형'],
+      carrierTotal: (n) => '전체 캐리어 수량 ' + n + '개',
       lblDep: '출발지 주소', phDep: '출발지 입력',
       lblArr: '목적지 주소', phArr: '목적지 입력',
       lblPass: '탑승 인원', lblCarrier: '캐리어 추가', addCarrier: '+ 캐리어 추가',
       lblNote: '추가사항', phNote: '항공편명, 골프백, 유모차, 카시트 등',
-      previewLabel: '실시간 예약 요약 (한국어 고정)',
+      previewLabel: '실시간 예약 요약',
       copyBtn: '예약 정보 복사하기', naverBtn: '네이버 블로그 보기',
       copiedToast: '예약 정보가 복사되었습니다! 카카오톡에 붙여넣어 주세요.',
+      sumLabels: ['예약자 성명', '연락처', '차량 선택', '탑승 일시', '출발지', '목적지', '탑승 인원', '캐리어', '추가사항'],
+      tbd: '미정', none: '없음', totalPrefix: '총 ', unitItem: '개',
       fleetTitle: '차량안내', fleetDesc: '편안한 공항 이동, 여정에 맞는 차량을 선택하세요.',
       fleetBtn: '이 차량 예약하기',
       fBadge1: '3.5 고급세단', fInfo1: '1~4인<br>그랜저 GN7 · K8',
@@ -939,17 +952,30 @@ textarea.form-control { min-height: 70px; resize: vertical; }
       heroS3: 'Sedan, SUV, Van & Large VIP Fleet',
       catAirport: 'Airport Arrival / Departure', catLong: 'Nationwide Long-Distance',
       subAirport: ['Departure', 'Arrival'], subLong: ['One-way', 'Round-trip'],
-      formNote: 'Your inputs are automatically summarized in Korean below for easy dispatch.',
+      formNote: 'Summary shows both English (for you) and Korean (for dispatch). Copy and send via KakaoTalk or SMS.',
       lblName: 'Passenger Name', phName: 'Full name',
       lblPhone: 'Phone / Contact', phPhone: '010-0000-0000',
       lblCar: 'Vehicle Type', lblDate: 'Pickup Date', lblTime: 'Pickup Time',
+      ampm: ['AM', 'PM'],
+      carOptions: [
+        'Premium Sedan (Grandeur GN7 · K8 / 1–4 pax)',
+        'Electric SUV (IONIQ 5 · EV6 / 1–4 pax)',
+        'Staria / Carnival (Family & extra luggage)',
+        'Solati Large Van (Group, golf & VIP)'
+      ],
+      carShort: ['Premium Sedan', 'Electric SUV', 'Staria / Carnival', 'Solati Large Van'],
+      passengerUnit: (n) => n + ' pax',
+      carrierSizes: ['Carry-on (20")', 'Medium (24")', 'Large (28")', 'Extra Large'],
+      carrierTotal: (n) => 'Total luggage: ' + n,
       lblDep: 'Pickup Location', phDep: 'Enter pickup address',
       lblArr: 'Drop-off Location', phArr: 'Enter destination',
       lblPass: 'Passengers', lblCarrier: 'Luggage', addCarrier: '+ Add Luggage',
       lblNote: 'Notes', phNote: 'Flight no., golf bag, stroller, car seat',
-      previewLabel: 'Booking Summary (Fixed in Korean)',
+      previewLabel: 'Booking Summary (EN + KR)',
       copyBtn: 'Copy Booking Info', naverBtn: 'Naver Blog',
       copiedToast: 'Booking info copied! Paste it in KakaoTalk or SMS.',
+      sumLabels: ['Name', 'Contact', 'Vehicle', 'Date & Time', 'Pickup', 'Drop-off', 'Passengers', 'Luggage', 'Notes'],
+      tbd: 'TBD', none: 'None', totalPrefix: 'Total ', unitItem: '',
       fleetTitle: 'Vehicles', fleetDesc: 'Choose the vehicle that fits your trip.',
       fleetBtn: 'Book This Vehicle',
       fBadge1: 'Premium Sedan', fInfo1: '1–4 Pax<br>Grandeur GN7 · K8',
@@ -979,17 +1005,30 @@ textarea.form-control { min-height: 70px; resize: vertical; }
       heroS3: 'セダン・SUV・バン・大型車対応',
       catAirport: '空港 出国・入国タクシー', catLong: '全国 長距離タクシー',
       subAirport: ['出国予約', '入国予約'], subLong: ['片道予約', '往復予約'],
-      formNote: '入力内容は下の韓国語サマリーに自動反映されます。コピーして送信してください。',
+      formNote: '下のサマリーに日本語（確認用）と韓国語（手配用）が同時に表示されます。',
       lblName: '予約者氏名', phName: 'お名前',
       lblPhone: '連絡先', phPhone: '010-0000-0000',
       lblCar: '車両選択', lblDate: '乗車日', lblTime: '乗車時間',
+      ampm: ['午前', '午後'],
+      carOptions: [
+        '高級セダン (グレンジャーGN7 · K8 / 1〜4名)',
+        '電気SUV (アイオニック5 · EV6 / 1〜4名)',
+        'スタリア・カーニバル (家族・荷物多め)',
+        'ソラティ大型車 (団体・ゴルフ・VIP)'
+      ],
+      carShort: ['高級セダン', '電気SUV', 'スタリア・カーニバル', 'ソラティ大型車'],
+      passengerUnit: (n) => n + '名',
+      carrierSizes: ['機内持込(20インチ)', '中型(24インチ)', '大型(28インチ)', '特大'],
+      carrierTotal: (n) => 'スーツケース合計 ' + n + '個',
       lblDep: '出発地', phDep: '出発地を入力',
       lblArr: '目的地', phArr: '目的地を入力',
       lblPass: '乗車人数', lblCarrier: 'スーツケース', addCarrier: '+ スーツケース追加',
       lblNote: '備考', phNote: '便名、ゴルフバッグ、ベビーカー等',
-      previewLabel: '予約サマリー（韓国語固定）',
+      previewLabel: '予約サマリー（日本語 + 韓国語）',
       copyBtn: '予約情報をコピー', naverBtn: 'ネイバーブログ',
       copiedToast: '予約情報をコピーしました！',
+      sumLabels: ['予約者氏名', '連絡先', '車両選択', '乗車日時', '出発地', '目的地', '乗車人数', 'スーツケース', '備考'],
+      tbd: '未定', none: 'なし', totalPrefix: '計 ', unitItem: '個',
       fleetTitle: '車両案内', fleetDesc: 'ご旅程に合わせて車両をお選びください。',
       fleetBtn: 'この車両で予約',
       fBadge1: '高級セダン', fInfo1: '1〜4名<br>グレンジャーGN7 · K8',
@@ -1019,17 +1058,30 @@ textarea.form-control { min-height: 70px; resize: vertical; }
       heroS3: '轿车·SUV·商务车·大型车',
       catAirport: '机场 出境/入境预约', catLong: '全国 长途包车预约',
       subAirport: ['出境预约', '入境预约'], subLong: ['单程预约', '往返预约'],
-      formNote: '填写内容将自动生成下方韩文摘要，复制后即可发送。',
+      formNote: '下方摘要同时显示中文（供您核对）与韩文（供司机派车），复制后发送即可。',
       lblName: '预约人姓名', phName: '请输入姓名',
       lblPhone: '联系电话', phPhone: '010-0000-0000',
       lblCar: '选择车型', lblDate: '乘车日期', lblTime: '乘车时间',
+      ampm: ['上午', '下午'],
+      carOptions: [
+        '豪华轿车 (雅尊GN7 · K8 / 1–4人)',
+        '电动SUV (艾尼氪5 · EV6 / 1–4人)',
+        '星际/嘉华 (家庭/大件行李)',
+        '索拉蒂大型车 (团体/高尔夫/VIP)'
+      ],
+      carShort: ['豪华轿车', '电动SUV', '星际/嘉华', '索拉蒂大型车'],
+      passengerUnit: (n) => n + '人',
+      carrierSizes: ['登机箱(20寸)', '中型(24寸)', '大型(28寸)', '超大号'],
+      carrierTotal: (n) => '行李总数 ' + n + '件',
       lblDep: '出发地', phDep: '输入出发地址',
       lblArr: '目的地', phArr: '输入目的地址',
       lblPass: '乘车人数', lblCarrier: '行李箱', addCarrier: '+ 添加行李',
       lblNote: '补充说明', phNote: '航班号、高尔夫球包、婴儿车等',
-      previewLabel: '实时预约摘要（固定韩文）',
+      previewLabel: '实时预约摘要（中文 + 韩文）',
       copyBtn: '复制预约信息', naverBtn: 'Naver 博客',
       copiedToast: '已复制预约信息！',
+      sumLabels: ['预约人姓名', '联系电话', '选择车型', '乘车时间', '出发地', '目的地', '乘车人数', '行李箱', '补充说明'],
+      tbd: '未定', none: '无', totalPrefix: '共 ', unitItem: '件',
       fleetTitle: '车型介绍', fleetDesc: '根据行程选择合适车型。',
       fleetBtn: '预约此车型',
       fBadge1: '豪华轿车', fInfo1: '1–4人<br>雅尊GN7 · K8',
@@ -1128,6 +1180,27 @@ textarea.form-control { min-height: 70px; resize: vertical; }
     passengers.appendChild(opt);
   }
 
+  function syncSelectTranslations(t) {
+    const prevAmpm = ampm.value;
+    ampm.options[0].textContent = t.ampm[0];
+    ampm.options[1].textContent = t.ampm[1];
+    ampm.value = prevAmpm;
+
+    Array.from(carSelect.options).forEach((opt, idx) => {
+      if (t.carOptions[idx]) opt.textContent = t.carOptions[idx];
+    });
+
+    Array.from(passengers.options).forEach((opt, idx) => {
+      opt.textContent = t.passengerUnit(idx + 1);
+    });
+
+    carrierList.querySelectorAll('.c-size').forEach((sel) => {
+      Array.from(sel.options).forEach((opt, idx) => {
+        if (t.carrierSizes[idx]) opt.textContent = t.carrierSizes[idx];
+      });
+    });
+  }
+
   function applyLang(lang) {
     currentLang = lang;
     const t = I18N[lang] || I18N.ko;
@@ -1198,6 +1271,8 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 
     document.getElementById('barKakao').textContent = t.barKakao;
     document.getElementById('barCall').textContent = t.barCall;
+
+    syncSelectTranslations(t);
     updateSummary();
   }
 
@@ -1218,10 +1293,16 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   subBtn2.addEventListener('click', () => { currentSubIdx = 1; subBtn2.classList.add('active'); subBtn1.classList.remove('active'); updateSummary(); });
 
   addCarrierBtn.addEventListener('click', () => {
+    const t = I18N[currentLang] || I18N.ko;
     const row = document.createElement('div');
     row.className = 'carrier-item';
     row.innerHTML =
-      '<select class="c-size"><option value="기내용(20인치)">기내용(20인치)</option><option value="중형(24인치)" selected>중형(24인치)</option><option value="대형(28인치)">대형(28인치)</option><option value="특대형">특대형</option></select>' +
+      '<select class="c-size">' +
+        '<option value="기내용(20인치)">' + t.carrierSizes[0] + '</option>' +
+        '<option value="중형(24인치)" selected>' + t.carrierSizes[1] + '</option>' +
+        '<option value="대형(28인치)">' + t.carrierSizes[2] + '</option>' +
+        '<option value="특대형">' + t.carrierSizes[3] + '</option>' +
+      '</select>' +
       '<button type="button" class="qty-btn minus">-</button><span class="qty-val">1</span><button type="button" class="qty-btn plus">+</button><button type="button" class="del-btn">×</button>';
     const sizeSel = row.querySelector('.c-size');
     const qtySpan = row.querySelector('.qty-val');
@@ -1240,29 +1321,69 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   }
 
   function updateSummary() {
-    const tStr = ampm.value + ' ' + hour.value + ':' + minute.value;
-    timePreview.textContent = tStr;
+    const t = I18N[currentLang] || I18N.ko;
+    const isAirport = currentCategory === '공항 입국.출국 택시예약';
+    const ampmLabel = ampm.value === '오전' ? t.ampm[0] : t.ampm[1];
+    const tStrKo = ampm.value + ' ' + hour.value + ':' + minute.value;
+    const tStrLoc = ampmLabel + ' ' + hour.value + ':' + minute.value;
+    timePreview.textContent = tStrLoc;
+
     const rows = carrierList.querySelectorAll('.carrier-item');
-    let totalQty = 0; const details = [];
+    let totalQty = 0;
+    const detailsKo = [];
+    const detailsLoc = [];
     rows.forEach(r => {
-      const sz = r.querySelector('.c-size').value;
+      const sel = r.querySelector('.c-size');
+      const szKo = sel.value;
+      const szLoc = t.carrierSizes[sel.selectedIndex] || szKo;
       const qt = parseInt(r.querySelector('.qty-val').textContent, 10);
-      totalQty += qt; details.push(sz + ' ' + qt + '개');
+      totalQty += qt;
+      detailsKo.push(szKo + ' ' + qt + '개');
+      detailsLoc.push(szLoc + ' ' + qt + t.unitItem);
     });
-    carrierTotal.textContent = '전체 캐리어 수량 ' + totalQty + '개';
-    const carrierStr = details.length ? details.join(', ') + ' (총 ' + totalQty + '개)' : '없음 (0개)';
-    summaryBox.textContent = [
+    carrierTotal.textContent = t.carrierTotal(totalQty);
+
+    const carrierStrKo = detailsKo.length ? detailsKo.join(', ') + ' (총 ' + totalQty + '개)' : '없음 (0개)';
+    const carrierStrLoc = detailsLoc.length ? detailsLoc.join(', ') + ' (' + t.totalPrefix + totalQty + t.unitItem + ')' : t.none + ' (0)';
+
+    const koBlock = [
       '[' + currentCategory + ' / ' + getKoreanSubType() + ']', '',
       '1. 예약자 성명 : ' + custName.value.trim(),
       '2. 연락처 : ' + custPhone.value.trim(),
       '3. 차량 선택 : ' + carSelect.value,
-      '4. 탑승 일시 : ' + (rideDate.value || '미정') + ' ' + tStr,
+      '4. 탑승 일시 : ' + (rideDate.value || '미정') + ' ' + tStrKo,
       '5. 출발지 : ' + depAddr.value.trim(),
       '6. 목적지 : ' + arrAddr.value.trim(),
       '7. 탑승 인원 : ' + passengers.value,
-      '8. 캐리어 : ' + carrierStr,
+      '8. 캐리어 : ' + carrierStrKo,
       '9. 추가사항 : ' + (extraNote.value.trim() || '없음')
     ].join('\n');
+
+    if (currentLang === 'ko') {
+      summaryBox.textContent = koBlock;
+      return;
+    }
+
+    const catLoc = isAirport ? t.catAirport : t.catLong;
+    const subLoc = isAirport ? t.subAirport[currentSubIdx] : t.subLong[currentSubIdx];
+    const carLoc = t.carShort[carSelect.selectedIndex] || carSelect.value;
+    const passLoc = t.passengerUnit(passengers.selectedIndex + 1);
+    const L = t.sumLabels;
+
+    const locBlock = [
+      '[' + catLoc + ' / ' + subLoc + ']', '',
+      '1. ' + L[0] + ' : ' + custName.value.trim(),
+      '2. ' + L[1] + ' : ' + custPhone.value.trim(),
+      '3. ' + L[2] + ' : ' + carLoc,
+      '4. ' + L[3] + ' : ' + (rideDate.value || t.tbd) + ' ' + tStrLoc,
+      '5. ' + L[4] + ' : ' + depAddr.value.trim(),
+      '6. ' + L[5] + ' : ' + arrAddr.value.trim(),
+      '7. ' + L[6] + ' : ' + passLoc,
+      '8. ' + L[7] + ' : ' + carrierStrLoc,
+      '9. ' + L[8] + ' : ' + (extraNote.value.trim() || t.none)
+    ].join('\n');
+
+    summaryBox.textContent = locBlock + '\n\n──────────\n\n' + koBlock;
   }
 
   [custName, custPhone, carSelect, rideDate, ampm, hour, minute, depAddr, arrAddr, passengers, extraNote].forEach(el => {
