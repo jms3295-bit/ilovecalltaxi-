@@ -45,19 +45,42 @@ body {
   box-shadow: 0 0 40px rgba(19, 29, 46, 0.08);
 }
 
-/* 상단 브랜드 헤더 (로고 없음, 텍스트 전용) */
+/* 상단 브랜드 헤더 + 언어 스위처 */
 .topbar {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 16px 16px 10px;
+  padding: 14px 16px 10px;
   background: #ffffff;
   text-align: center;
+  gap: 8px;
+}
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lang-btn {
+  background: #f8fafc;
+  border: 1px solid var(--border-accent);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lang-btn.active {
+  background: var(--navy);
+  color: var(--gold);
+  border-color: var(--navy);
 }
 .brand-title { font-size: 25px; font-weight: 800; letter-spacing: -0.6px; color: var(--navy); line-height: 1.1; }
 .brand-title span { color: #334155; }
-.brand-sub { font-size: 12px; color: var(--text-sub); margin-top: 4px; font-weight: 500; }
+.brand-sub { font-size: 12px; color: var(--text-sub); margin-top: 2px; font-weight: 500; }
 
 /* 3화면 메인 탭 */
 .main-tabs {
@@ -481,7 +504,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 .biz-val { color: var(--text-sub); word-break: break-all; }
 .biz-val a { color: var(--text-sub); text-decoration: none; }
 
-/* 하단 고정 바 2열 (아이콘 제거, 텍스트만 50:50) */
+/* 하단 고정 바 2열 */
 .bottom-bar {
   position: fixed;
   bottom: 0;
@@ -552,14 +575,20 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 
 <div class="app-wrap">
   <header class="topbar">
-    <div class="brand-title"><span>아이러브</span>콜택시</div>
-    <div class="brand-sub">24시간 공항 픽업·샌딩 · 전국 장거리</div>
+    <div class="lang-switcher" role="group" aria-label="언어 선택">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
+      <button type="button" class="lang-btn" data-lang="zh">中文</button>
+    </div>
+    <div class="brand-title" id="brandTitle"><span>아이러브</span>콜택시</div>
+    <div class="brand-sub" id="brandSub">24시간 공항 픽업·샌딩 · 전국 장거리</div>
   </header>
 
   <nav class="main-tabs" aria-label="주요 메뉴">
-    <button type="button" class="main-tab-btn active" data-tab="booking">공항예약</button>
-    <button type="button" class="main-tab-btn" data-tab="fleet">차량안내</button>
-    <button type="button" class="main-tab-btn" data-tab="guide">이용안내</button>
+    <button type="button" class="main-tab-btn active" data-tab="booking" id="tabBtnBooking">공항예약</button>
+    <button type="button" class="main-tab-btn" data-tab="fleet" id="tabBtnFleet">차량안내</button>
+    <button type="button" class="main-tab-btn" data-tab="guide" id="tabBtnGuide">이용안내</button>
   </nav>
 
   <section class="hero-slider" id="heroSlider">
@@ -569,8 +598,8 @@ textarea.form-control { min-height: 70px; resize: vertical; }
         <div class="hero-overlay">
           <div class="hero-copy-box">
             <div class="hero-kicker">I LOVE CALL TAXI · FIXED FARE</div>
-            <div class="hero-headline">새벽 출발부터 늦은 귀국까지<br><span class="accent">투명한 사전 안내</span></div>
-            <div class="hero-sub">24시간 사전예약 · 전 차량 금연·철저한 소독</div>
+            <div class="hero-headline" id="heroH1">새벽 출발부터 늦은 귀국까지<br><span class="accent">투명한 사전 안내</span></div>
+            <div class="hero-sub" id="heroS1">24시간 사전예약 · 전 차량 금연·철저한 소독</div>
           </div>
         </div>
       </div>
@@ -580,8 +609,8 @@ textarea.form-control { min-height: 70px; resize: vertical; }
         <div class="hero-overlay">
           <div class="hero-copy-box">
             <div class="hero-kicker">I LOVE CALL TAXI · 24H DISPATCH</div>
-            <div class="hero-headline">전국 어디서나<br><span class="accent">공항까지 편안하게</span></div>
-            <div class="hero-sub">도어투도어 장거리 예약 · 베테랑 기사 배정</div>
+            <div class="hero-headline" id="heroH2">전국 어디서나<br><span class="accent">공항까지 편안하게</span></div>
+            <div class="hero-sub" id="heroS2">도어투도어 장거리 예약 · 베테랑 기사 배정</div>
           </div>
         </div>
       </div>
@@ -591,8 +620,8 @@ textarea.form-control { min-height: 70px; resize: vertical; }
         <div class="hero-overlay">
           <div class="hero-copy-box">
             <div class="hero-kicker">I LOVE CALL TAXI · VIP FLEET</div>
-            <div class="hero-headline">여행의 시작과 마지막을<br><span class="accent">품격 있게</span></div>
-            <div class="hero-sub">세단·SUV·승합·대형차량 맞춤형 운행</div>
+            <div class="hero-headline" id="heroH3">여행의 시작과 마지막을<br><span class="accent">품격 있게</span></div>
+            <div class="hero-sub" id="heroS3">세단·SUV·승합·대형차량 맞춤형 운행</div>
           </div>
         </div>
       </div>
@@ -616,13 +645,13 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   <div class="tab-panel active" id="tab-booking">
     <section class="section">
       <div class="category-tabs">
-        <button type="button" class="cat-btn active" data-cat="공항 입국.출국 택시예약" data-title="공항 입국.출국 택시예약" data-sub1="출국 예약" data-sub2="입국 예약">공항 입국.출국 택시예약</button>
-        <button type="button" class="cat-btn" data-cat="전국 장거리 택시예약" data-title="전국 장거리 택시예약" data-sub1="편도 예약" data-sub2="왕복 예약">전국 장거리 택시예약</button>
+        <button type="button" class="cat-btn active" id="catAirportBtn" data-cat="공항 입국.출국 택시예약">공항 입국.출국 택시예약</button>
+        <button type="button" class="cat-btn" id="catLongBtn" data-cat="전국 장거리 택시예약">전국 장거리 택시예약</button>
       </div>
 
       <div class="form-card">
         <h2 class="form-heading">📋 <span id="formTitle">공항 입국.출국 택시예약</span></h2>
-        <p class="form-note">입력한 내용이 아래 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.</p>
+        <p class="form-note" id="formNote">입력한 내용이 아래 한국어 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.</p>
 
         <div class="sub-toggle">
           <button type="button" class="sub-btn active" id="subBtn1">출국 예약</button>
@@ -631,17 +660,17 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="custName">예약자 성명</label>
+            <label class="form-label" for="custName" id="lblName">예약자 성명</label>
             <input type="text" id="custName" class="form-control" placeholder="예약자 성명" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="custPhone">연락처</label>
+            <label class="form-label" for="custPhone" id="lblPhone">연락처</label>
             <input type="tel" id="custPhone" class="form-control" placeholder="010-0000-0000" />
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="carSelect">차량 선택</label>
+          <label class="form-label" for="carSelect" id="lblCar">차량 선택</label>
           <select id="carSelect" class="form-control">
             <option value="3.5 고급세단">3.5 고급세단 (그랜저 GN7 · K8 / 1~4인)</option>
             <option value="전기차 SUV">전기차 SUV (아이오닉5 · EV6 / 1~4인)</option>
@@ -651,12 +680,12 @@ textarea.form-control { min-height: 70px; resize: vertical; }
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="rideDate">택시 탑승일</label>
+          <label class="form-label" for="rideDate" id="lblDate">택시 탑승일</label>
           <input type="date" id="rideDate" class="form-control" />
         </div>
 
         <div class="form-group">
-          <label class="form-label">택시 탑승시간</label>
+          <label class="form-label" id="lblTime">택시 탑승시간</label>
           <div class="time-row">
             <select id="ampm" class="form-control">
               <option value="오전">오전</option>
@@ -678,22 +707,22 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="depAddr">출발지 주소</label>
+            <label class="form-label" for="depAddr" id="lblDep">출발지 주소</label>
             <input type="text" id="depAddr" class="form-control" placeholder="출발지 입력" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="arrAddr">목적지 주소</label>
+            <label class="form-label" for="arrAddr" id="lblArr">목적지 주소</label>
             <input type="text" id="arrAddr" class="form-control" placeholder="목적지 입력" />
           </div>
         </div>
 
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label" for="passengers">탑승 인원</label>
+            <label class="form-label" for="passengers" id="lblPass">탑승 인원</label>
             <select id="passengers" class="form-control"></select>
           </div>
           <div class="form-group">
-            <label class="form-label">캐리어 추가</label>
+            <label class="form-label" id="lblCarrier">캐리어 추가</label>
             <button type="button" class="btn-add-carrier" id="addCarrierBtn">+ 캐리어 추가</button>
           </div>
         </div>
@@ -701,16 +730,16 @@ textarea.form-control { min-height: 70px; resize: vertical; }
         <div class="carrier-total" id="carrierTotal">전체 캐리어 수량 0개</div>
 
         <div class="form-group" style="margin-top: 10px;">
-          <label class="form-label" for="extraNote">추가사항</label>
+          <label class="form-label" for="extraNote" id="lblNote">추가사항</label>
           <textarea id="extraNote" class="form-control" placeholder="항공편명, 골프백, 유모차, 카시트 등"></textarea>
         </div>
 
-        <div class="preview-label">실시간 예약 요약</div>
+        <div class="preview-label" id="previewLabel">실시간 예약 요약 (한국어 고정)</div>
         <div class="preview-box" id="summaryBox"></div>
 
         <div class="action-stack">
           <button type="button" class="btn-copy" id="copyBtn">예약 정보 복사하기</button>
-          <a href="https://m.blog.naver.com/queen_7726" target="_blank" rel="noopener" class="btn-naver">네이버 블로그 보기</a>
+          <a href="https://m.blog.naver.com/queen_7726" target="_blank" rel="noopener" class="btn-naver" id="naverBtn">네이버 블로그 보기</a>
         </div>
       </div>
     </section>
@@ -719,50 +748,50 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   <!-- 2. 차량안내 탭 -->
   <div class="tab-panel" id="tab-fleet">
     <section class="section">
-      <h2 class="sec-title">차량안내</h2>
-      <p class="sec-desc">편안한 공항 이동, 여정에 맞는 차량을 선택하세요.</p>
+      <h2 class="sec-title" id="fleetTitle">차량안내</h2>
+      <p class="sec-desc" id="fleetDesc">편안한 공항 이동, 여정에 맞는 차량을 선택하세요.</p>
       <div class="fleet-grid">
         <div class="fleet-card">
           <div>
-            <div class="fleet-badge">3.5 고급세단</div>
+            <div class="fleet-badge" id="fBadge1">3.5 고급세단</div>
             <div class="fleet-emblem-box">
               <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
               <div class="fleet-emblem-name">아이러브콜택시</div>
             </div>
-            <div class="fleet-info">1~4인<br>그랜저 GN7 · K8</div>
+            <div class="fleet-info" id="fInfo1">1~4인<br>그랜저 GN7 · K8</div>
           </div>
           <button type="button" class="btn-fleet" data-car="3.5 고급세단">이 차량 예약하기</button>
         </div>
         <div class="fleet-card">
           <div>
-            <div class="fleet-badge">전기차 SUV</div>
+            <div class="fleet-badge" id="fBadge2">전기차 SUV</div>
             <div class="fleet-emblem-box">
               <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
               <div class="fleet-emblem-name">아이러브콜택시</div>
             </div>
-            <div class="fleet-info">1~4인<br>아이오닉5 · EV6</div>
+            <div class="fleet-info" id="fInfo2">1~4인<br>아이오닉5 · EV6</div>
           </div>
           <button type="button" class="btn-fleet" data-car="전기차 SUV">이 차량 예약하기</button>
         </div>
         <div class="fleet-card">
           <div>
-            <div class="fleet-badge">스타리아·카니발</div>
+            <div class="fleet-badge" id="fBadge3">스타리아·카니발</div>
             <div class="fleet-emblem-box">
               <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
               <div class="fleet-emblem-name">아이러브콜택시</div>
             </div>
-            <div class="fleet-info">가족·큰 가방 이동<br>여유로운 적재 공간</div>
+            <div class="fleet-info" id="fInfo3">가족·큰 가방 이동<br>여유로운 적재 공간</div>
           </div>
           <button type="button" class="btn-fleet" data-car="스타리아·카니발">이 차량 예약하기</button>
         </div>
         <div class="fleet-card">
           <div>
-            <div class="fleet-badge">쏠라티 대형차량</div>
+            <div class="fleet-badge" id="fBadge4">쏠라티 대형차량</div>
             <div class="fleet-emblem-box">
               <svg class="fleet-emblem-svg" viewBox="0 0 64 64" aria-hidden="true"><use href="#ilove-mark-shape" /></svg>
               <div class="fleet-emblem-name">아이러브콜택시</div>
             </div>
-            <div class="fleet-info">단체·골프·VIP 의전<br>넓고 쾌적한 실내</div>
+            <div class="fleet-info" id="fInfo4">단체·골프·VIP 의전<br>넓고 쾌적한 실내</div>
           </div>
           <button type="button" class="btn-fleet" data-car="쏠라티 대형차량">이 차량 예약하기</button>
         </div>
@@ -773,63 +802,63 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   <!-- 3. 이용안내 탭 -->
   <div class="tab-panel" id="tab-guide">
     <section class="section">
-      <h2 class="sec-title">이용절차</h2>
-      <p class="sec-desc">예약 접수부터 탑승까지 6단계로 진행됩니다.</p>
+      <h2 class="sec-title" id="guideTitle">이용절차</h2>
+      <p class="sec-desc" id="guideDesc">예약 접수부터 탑승까지 6단계로 진행됩니다.</p>
       <div class="steps-grid">
         <div class="step-card">
-          <div class="step-num">1단계</div>
+          <div class="step-num" id="sNum1">1단계</div>
           <svg class="step-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" rx="2"/>
             <line x1="3" y1="10" x2="21" y2="10"/>
             <line x1="9" y1="4" x2="9" y2="20"/>
             <line x1="15" y1="4" x2="15" y2="20"/>
           </svg>
-          <div class="step-title">예약 접수</div>
-          <div class="step-text">출발 날짜와 이동 장소를 알려주세요.</div>
+          <div class="step-title" id="sTitle1">예약 접수</div>
+          <div class="step-text" id="sText1">출발 날짜와 이동 장소를 알려주세요.</div>
         </div>
         <div class="step-card">
-          <div class="step-num">2단계</div>
+          <div class="step-num" id="sNum2">2단계</div>
           <svg class="step-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
             <polyline points="4 6 8 18 12 8 16 18 20 6"/>
             <line x1="3" y1="11" x2="21" y2="11"/>
             <line x1="3" y1="14" x2="21" y2="14"/>
           </svg>
-          <div class="step-title">맞춤 차량 및 요금</div>
-          <div class="step-text">인원과 짐에 맞는 차량 및 요금을 안내합니다.</div>
+          <div class="step-title" id="sTitle2">맞춤 차량 및 요금</div>
+          <div class="step-text" id="sText2">인원과 짐에 맞는 차량 및 요금을 안내합니다.</div>
         </div>
         <div class="step-card">
-          <div class="step-num">3단계</div>
+          <div class="step-num" id="sNum3">3단계</div>
           <svg class="step-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
             <polyline points="4 13 9 18 20 6"/>
           </svg>
-          <div class="step-title">일정 확정</div>
-          <div class="step-text">상담 내용을 확인하고 예약을 확정합니다.</div>
+          <div class="step-title" id="sTitle3">일정 확정</div>
+          <div class="step-text" id="sText3">상담 내용을 확인하고 예약을 확정합니다.</div>
         </div>
         <div class="step-card">
-          <div class="step-num">4단계</div>
+          <div class="step-num" id="sNum4">4단계</div>
           <svg class="step-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="8" r="4"/>
             <path d="M5 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/>
           </svg>
-          <div class="step-title">기사 배정</div>
-          <div class="step-text">이동 일정에 맞는 기사를 연결합니다.</div>
+          <div class="step-title" id="sTitle4">기사 배정</div>
+          <div class="step-text" id="sText4">이동 일정에 맞는 기사를 연결합니다.</div>
         </div>
         <div class="step-card">
-          <div class="step-num">5단계</div>
+          <div class="step-num" id="sNum5">5단계</div>
           <svg class="step-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2"/>
             <polyline points="3 7 12 13 21 7"/>
           </svg>
-          <div class="step-title">탑승 안내</div>
-          <div class="step-text">출발 전 차량과 만남 장소를 안내합니다.</div>
+          <div class="step-title" id="sTitle5">탑승 안내</div>
+          <div class="step-text" id="sText5">출발 전 차량과 만남 장소를 안내합니다.</div>
         </div>
         <div class="step-card">
-          <div class="step-num">6단계</div>
+          <div class="step-num" id="sNum6">6단계</div>
           <svg class="step-icon-svg filled" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
           </svg>
-          <div class="step-title">픽업 및 이동</div>
-          <div class="step-text">약속 장소에서 만나 목적지로 출발합니다.</div>
+          <div class="step-title" id="sTitle6">픽업 및 이동</div>
+          <div class="step-text" id="sText6">약속 장소에서 만나 목적지로 출발합니다.</div>
         </div>
       </div>
 
@@ -849,14 +878,181 @@ textarea.form-control { min-height: 70px; resize: vertical; }
 </div>
 
 <nav class="bottom-bar" aria-label="빠른 상담">
-  <a href="https://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="bar-item">카카오톡 예약상담</a>
-  <a href="tel:01021367726" class="bar-item">전화 예약상담</a>
+  <a href="https://pf.kakao.com/_xjxfxnRn/chat" target="_blank" rel="noopener" class="bar-item" id="barKakao">카카오톡 예약상담</a>
+  <a href="tel:01021367726" class="bar-item" id="barCall">전화 예약상담</a>
 </nav>
 
 <div class="toast" id="toast">예약 정보가 복사되었습니다!</div>
 
 <script>
 (function () {
+  const I18N = {
+    ko: {
+      brandTitle: '<span>아이러브</span>콜택시',
+      brandSub: '24시간 공항 픽업·샌딩 · 전국 장거리',
+      tabBooking: '공항예약', tabFleet: '차량안내', tabGuide: '이용안내',
+      heroH1: '새벽 출발부터 늦은 귀국까지<br><span class="accent">투명한 사전 안내</span>',
+      heroS1: '24시간 사전예약 · 전 차량 금연·철저한 소독',
+      heroH2: '전국 어디서나<br><span class="accent">공항까지 편안하게</span>',
+      heroS2: '도어투도어 장거리 예약 · 베테랑 기사 배정',
+      heroH3: '여행의 시작과 마지막을<br><span class="accent">품격 있게</span>',
+      heroS3: '세단·SUV·승합·대형차량 맞춤형 운행',
+      catAirport: '공항 입국.출국 택시예약', catLong: '전국 장거리 택시예약',
+      subAirport: ['출국 예약', '입국 예약'], subLong: ['편도 예약', '왕복 예약'],
+      formNote: '입력한 내용이 아래 한국어 요약에 자동 반영됩니다. 복사 후 카카오톡이나 문자로 보내주세요.',
+      lblName: '예약자 성명', phName: '예약자 성명',
+      lblPhone: '연락처', phPhone: '010-0000-0000',
+      lblCar: '차량 선택', lblDate: '택시 탑승일', lblTime: '택시 탑승시간',
+      lblDep: '출발지 주소', phDep: '출발지 입력',
+      lblArr: '목적지 주소', phArr: '목적지 입력',
+      lblPass: '탑승 인원', lblCarrier: '캐리어 추가', addCarrier: '+ 캐리어 추가',
+      lblNote: '추가사항', phNote: '항공편명, 골프백, 유모차, 카시트 등',
+      previewLabel: '실시간 예약 요약 (한국어 고정)',
+      copyBtn: '예약 정보 복사하기', naverBtn: '네이버 블로그 보기',
+      copiedToast: '예약 정보가 복사되었습니다! 카카오톡에 붙여넣어 주세요.',
+      fleetTitle: '차량안내', fleetDesc: '편안한 공항 이동, 여정에 맞는 차량을 선택하세요.',
+      fleetBtn: '이 차량 예약하기',
+      fBadge1: '3.5 고급세단', fInfo1: '1~4인<br>그랜저 GN7 · K8',
+      fBadge2: '전기차 SUV', fInfo2: '1~4인<br>아이오닉5 · EV6',
+      fBadge3: '스타리아·카니발', fInfo3: '가족·큰 가방 이동<br>여유로운 적재 공간',
+      fBadge4: '쏠라티 대형차량', fInfo4: '단체·골프·VIP 의전<br>넓고 쾌적한 실내',
+      guideTitle: '이용절차', guideDesc: '예약 접수부터 탑승까지 6단계로 진행됩니다.',
+      steps: [
+        ['1단계', '예약 접수', '출발 날짜와 이동 장소를 알려주세요.'],
+        ['2단계', '맞춤 차량 및 요금', '인원과 짐에 맞는 차량 및 요금을 안내합니다.'],
+        ['3단계', '일정 확정', '상담 내용을 확인하고 예약을 확정합니다.'],
+        ['4단계', '기사 배정', '이동 일정에 맞는 기사를 연결합니다.'],
+        ['5단계', '탑승 안내', '출발 전 차량과 만남 장소를 안내합니다.'],
+        ['6단계', '픽업 및 이동', '약속 장소에서 만나 목적지로 출발합니다.']
+      ],
+      barKakao: '카카오톡 예약상담', barCall: '전화 예약상담'
+    },
+    en: {
+      brandTitle: '<span>I LOVE</span> CALL TAXI',
+      brandSub: '24H Airport Pickup & Drop-off · Intercity',
+      tabBooking: 'Booking', tabFleet: 'Vehicles', tabGuide: 'How to Use',
+      heroH1: 'From Dawn Departures to Late Arrivals<br><span class="accent">Clear Advance Info</span>',
+      heroS1: '24H Reservation · Non-Smoking & Sanitized',
+      heroH2: 'Anywhere in Korea<br><span class="accent">Straight to the Airport</span>',
+      heroS2: 'Door-to-Door Transfer · Experienced Drivers',
+      heroH3: 'Start & End Your Trip<br><span class="accent">In Comfort</span>',
+      heroS3: 'Sedan, SUV, Van & Large VIP Fleet',
+      catAirport: 'Airport Arrival / Departure', catLong: 'Nationwide Long-Distance',
+      subAirport: ['Departure', 'Arrival'], subLong: ['One-way', 'Round-trip'],
+      formNote: 'Your inputs are automatically summarized in Korean below for easy dispatch.',
+      lblName: 'Passenger Name', phName: 'Full name',
+      lblPhone: 'Phone / Contact', phPhone: '010-0000-0000',
+      lblCar: 'Vehicle Type', lblDate: 'Pickup Date', lblTime: 'Pickup Time',
+      lblDep: 'Pickup Location', phDep: 'Enter pickup address',
+      lblArr: 'Drop-off Location', phArr: 'Enter destination',
+      lblPass: 'Passengers', lblCarrier: 'Luggage', addCarrier: '+ Add Luggage',
+      lblNote: 'Notes', phNote: 'Flight no., golf bag, stroller, car seat',
+      previewLabel: 'Booking Summary (Fixed in Korean)',
+      copyBtn: 'Copy Booking Info', naverBtn: 'Naver Blog',
+      copiedToast: 'Booking info copied! Paste it in KakaoTalk or SMS.',
+      fleetTitle: 'Vehicles', fleetDesc: 'Choose the vehicle that fits your trip.',
+      fleetBtn: 'Book This Vehicle',
+      fBadge1: 'Premium Sedan', fInfo1: '1–4 Pax<br>Grandeur GN7 · K8',
+      fBadge2: 'Electric SUV', fInfo2: '1–4 Pax<br>IONIQ 5 · EV6',
+      fBadge3: 'Staria / Carnival', fInfo3: 'Family & Luggage<br>Spacious Cargo',
+      fBadge4: 'Solati Large Van', fInfo4: 'Group & VIP<br>Wide Cabin',
+      guideTitle: '6-Step Process', guideDesc: 'From booking request to drop-off.',
+      steps: [
+        ['Step 1', 'Request', 'Share your date and locations.'],
+        ['Step 2', 'Quote', 'We match vehicle & fare to luggage.'],
+        ['Step 3', 'Confirm', 'Verify details & lock reservation.'],
+        ['Step 4', 'Assign', 'Assign a dedicated driver.'],
+        ['Step 5', 'Guide', 'Send vehicle & meeting point.'],
+        ['Step 6', 'Pickup', 'Meet & depart to destination.']
+      ],
+      barKakao: 'KakaoTalk Booking', barCall: 'Call Booking'
+    },
+    ja: {
+      brandTitle: '<span>アイラブ</span>コールタクシー',
+      brandSub: '24時間 空港送迎 · 全国長距離予約',
+      tabBooking: '予約', tabFleet: '車両案内', tabGuide: '利用案内',
+      heroH1: '早朝出発から深夜到着まで<br><span class="accent">分かりやすい事前案内</span>',
+      heroS1: '24時間事前予約 · 全車禁煙・徹底消毒',
+      heroH2: '韓国各地から<br><span class="accent">空港まで快適移動</span>',
+      heroS2: 'ドアツードア送迎 · ベテランドライバー',
+      heroH3: '旅の始まりと終わりを<br><span class="accent">上質に</span>',
+      heroS3: 'セダン・SUV・バン・大型車対応',
+      catAirport: '空港 出国・入国タクシー', catLong: '全国 長距離タクシー',
+      subAirport: ['出国予約', '入国予約'], subLong: ['片道予約', '往復予約'],
+      formNote: '入力内容は下の韓国語サマリーに自動反映されます。コピーして送信してください。',
+      lblName: '予約者氏名', phName: 'お名前',
+      lblPhone: '連絡先', phPhone: '010-0000-0000',
+      lblCar: '車両選択', lblDate: '乗車日', lblTime: '乗車時間',
+      lblDep: '出発地', phDep: '出発地を入力',
+      lblArr: '目的地', phArr: '目的地を入力',
+      lblPass: '乗車人数', lblCarrier: 'スーツケース', addCarrier: '+ スーツケース追加',
+      lblNote: '備考', phNote: '便名、ゴルフバッグ、ベビーカー等',
+      previewLabel: '予約サマリー（韓国語固定）',
+      copyBtn: '予約情報をコピー', naverBtn: 'ネイバーブログ',
+      copiedToast: '予約情報をコピーしました！',
+      fleetTitle: '車両案内', fleetDesc: 'ご旅程に合わせて車両をお選びください。',
+      fleetBtn: 'この車両で予約',
+      fBadge1: '高級セダン', fInfo1: '1〜4名<br>グレンジャーGN7 · K8',
+      fBadge2: '電気SUV', fInfo2: '1〜4名<br>アイオニック5 · EV6',
+      fBadge3: 'スタリア・カーニバル', fInfo3: '家族・荷物多め<br>広い積載スペース',
+      fBadge4: 'ソラティ大型車', fInfo4: '団体・ゴルフ・VIP<br>快適空間',
+      guideTitle: 'ご利用手順', guideDesc: 'ご予約からご乗車まで6ステップです。',
+      steps: [
+        ['STEP 1', '予約受付', '日時と場所をお知らせください。'],
+        ['STEP 2', '車両・料金案内', '人数と荷物に合わせてご案内。'],
+        ['STEP 3', '日程確定', '内容を確認して予約確定。'],
+        ['STEP 4', '運転手配', '日程に合うドライバーを割当。'],
+        ['STEP 5', '乗車案内', '車両と待ち合わせ場所をご案内。'],
+        ['STEP 6', '送迎出発', '合流後、目的地へ出発。']
+      ],
+      barKakao: 'カカオトーク予約', barCall: '電話予約'
+    },
+    zh: {
+      brandTitle: '<span>我爱</span>叫车',
+      brandSub: '24小时 机场接送 · 全国长途预约',
+      tabBooking: '预约', tabFleet: '车型介绍', tabGuide: '使用指南',
+      heroH1: '从清晨出发到深夜抵达<br><span class="accent">透明提前说明</span>',
+      heroS1: '24小时预约 · 全车禁烟消毒',
+      heroH2: '韩国各地直达<br><span class="accent">仁川机场</span>',
+      heroS2: '门到门长途 · 资深司机',
+      heroH3: '旅程首尾<br><span class="accent">尊享舒适</span>',
+      heroS3: '轿车·SUV·商务车·大型车',
+      catAirport: '机场 出境/入境预约', catLong: '全国 长途包车预约',
+      subAirport: ['出境预约', '入境预约'], subLong: ['单程预约', '往返预约'],
+      formNote: '填写内容将自动生成下方韩文摘要，复制后即可发送。',
+      lblName: '预约人姓名', phName: '请输入姓名',
+      lblPhone: '联系电话', phPhone: '010-0000-0000',
+      lblCar: '选择车型', lblDate: '乘车日期', lblTime: '乘车时间',
+      lblDep: '出发地', phDep: '输入出发地址',
+      lblArr: '目的地', phArr: '输入目的地址',
+      lblPass: '乘车人数', lblCarrier: '行李箱', addCarrier: '+ 添加行李',
+      lblNote: '补充说明', phNote: '航班号、高尔夫球包、婴儿车等',
+      previewLabel: '实时预约摘要（固定韩文）',
+      copyBtn: '复制预约信息', naverBtn: 'Naver 博客',
+      copiedToast: '已复制预约信息！',
+      fleetTitle: '车型介绍', fleetDesc: '根据行程选择合适车型。',
+      fleetBtn: '预约此车型',
+      fBadge1: '豪华轿车', fInfo1: '1–4人<br>雅尊GN7 · K8',
+      fBadge2: '电动SUV', fInfo2: '1–4人<br>艾尼氪5 · EV6',
+      fBadge3: '星际/嘉华', fInfo3: '家庭/大件行李<br>宽敞空间',
+      fBadge4: '索拉蒂大型车', fInfo4: '团体/高尔夫/VIP<br>舒适座舱',
+      guideTitle: '预约流程', guideDesc: '从预约到乘车共6个步骤。',
+      steps: [
+        ['第1步', '提交预约', '告知出发日期与地点。'],
+        ['第2步', '车型报价', '按人数与行李推荐报价。'],
+        ['第3步', '确认行程', '核对信息并确认预约。'],
+        ['第4步', '指派司机', '安排合适司机接单。'],
+        ['第5步', '乘车通知', '发送车辆与会合点。'],
+        ['第6步', '接送出发', '准时接驳前往目的地。']
+      ],
+      barKakao: 'Kakao预约', barCall: '电话预约'
+    }
+  };
+
+  let currentLang = 'ko';
+  let currentCategory = '공항 입국.출국 택시예약';
+  let currentSubIdx = 0;
+
   const mainTabBtns = document.querySelectorAll('.main-tab-btn');
   const tabPanels = {
     booking: document.getElementById('tab-booking'),
@@ -894,12 +1090,11 @@ textarea.form-control { min-height: 70px; resize: vertical; }
   }, { passive: true });
   startHeroAuto();
 
-  let currentCategory = '공항 입국.출국 택시예약';
-  let currentSubType = '출국 예약';
   const formTitle = document.getElementById('formTitle');
   const subBtn1 = document.getElementById('subBtn1');
   const subBtn2 = document.getElementById('subBtn2');
-  const catBtns = document.querySelectorAll('.cat-btn');
+  const catAirportBtn = document.getElementById('catAirportBtn');
+  const catLongBtn = document.getElementById('catLongBtn');
   const custName = document.getElementById('custName');
   const custPhone = document.getElementById('custPhone');
   const carSelect = document.getElementById('carSelect');
@@ -933,20 +1128,94 @@ textarea.form-control { min-height: 70px; resize: vertical; }
     passengers.appendChild(opt);
   }
 
-  catBtns.forEach(btn => btn.addEventListener('click', () => {
-    catBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentCategory = btn.dataset.cat;
-    formTitle.textContent = btn.dataset.title;
-    subBtn1.textContent = btn.dataset.sub1;
-    subBtn2.textContent = btn.dataset.sub2;
-    subBtn1.classList.add('active'); subBtn2.classList.remove('active');
-    currentSubType = btn.dataset.sub1;
+  function applyLang(lang) {
+    currentLang = lang;
+    const t = I18N[lang] || I18N.ko;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+    document.getElementById('brandTitle').innerHTML = t.brandTitle;
+    document.getElementById('brandSub').textContent = t.brandSub;
+    document.getElementById('tabBtnBooking').textContent = t.tabBooking;
+    document.getElementById('tabBtnFleet').textContent = t.tabFleet;
+    document.getElementById('tabBtnGuide').textContent = t.tabGuide;
+
+    document.getElementById('heroH1').innerHTML = t.heroH1;
+    document.getElementById('heroS1').textContent = t.heroS1;
+    document.getElementById('heroH2').innerHTML = t.heroH2;
+    document.getElementById('heroS2').textContent = t.heroS2;
+    document.getElementById('heroH3').innerHTML = t.heroH3;
+    document.getElementById('heroS3').textContent = t.heroS3;
+
+    catAirportBtn.textContent = t.catAirport;
+    catLongBtn.textContent = t.catLong;
+    const isAirport = currentCategory === '공항 입국.출국 택시예약';
+    formTitle.textContent = isAirport ? t.catAirport : t.catLong;
+    const subPair = isAirport ? t.subAirport : t.subLong;
+    subBtn1.textContent = subPair[0];
+    subBtn2.textContent = subPair[1];
+
+    document.getElementById('formNote').textContent = t.formNote;
+    document.getElementById('lblName').textContent = t.lblName;
+    custName.placeholder = t.phName;
+    document.getElementById('lblPhone').textContent = t.lblPhone;
+    custPhone.placeholder = t.phPhone;
+    document.getElementById('lblCar').textContent = t.lblCar;
+    document.getElementById('lblDate').textContent = t.lblDate;
+    document.getElementById('lblTime').textContent = t.lblTime;
+    document.getElementById('lblDep').textContent = t.lblDep;
+    depAddr.placeholder = t.phDep;
+    document.getElementById('lblArr').textContent = t.lblArr;
+    arrAddr.placeholder = t.phArr;
+    document.getElementById('lblPass').textContent = t.lblPass;
+    document.getElementById('lblCarrier').textContent = t.lblCarrier;
+    addCarrierBtn.textContent = t.addCarrier;
+    document.getElementById('lblNote').textContent = t.lblNote;
+    extraNote.placeholder = t.phNote;
+    document.getElementById('previewLabel').textContent = t.previewLabel;
+    copyBtn.textContent = t.copyBtn;
+    document.getElementById('naverBtn').textContent = t.naverBtn;
+
+    document.getElementById('fleetTitle').textContent = t.fleetTitle;
+    document.getElementById('fleetDesc').textContent = t.fleetDesc;
+    document.getElementById('fBadge1').textContent = t.fBadge1;
+    document.getElementById('fInfo1').innerHTML = t.fInfo1;
+    document.getElementById('fBadge2').textContent = t.fBadge2;
+    document.getElementById('fInfo2').innerHTML = t.fInfo2;
+    document.getElementById('fBadge3').textContent = t.fBadge3;
+    document.getElementById('fInfo3').innerHTML = t.fInfo3;
+    document.getElementById('fBadge4').textContent = t.fBadge4;
+    document.getElementById('fInfo4').innerHTML = t.fInfo4;
+    document.querySelectorAll('.btn-fleet').forEach(btn => { btn.textContent = t.fleetBtn; });
+
+    document.getElementById('guideTitle').textContent = t.guideTitle;
+    document.getElementById('guideDesc').textContent = t.guideDesc;
+    t.steps.forEach((step, idx) => {
+      const n = idx + 1;
+      document.getElementById('sNum' + n).textContent = step[0];
+      document.getElementById('sTitle' + n).textContent = step[1];
+      document.getElementById('sText' + n).textContent = step[2];
+    });
+
+    document.getElementById('barKakao').textContent = t.barKakao;
+    document.getElementById('barCall').textContent = t.barCall;
     updateSummary();
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  [catAirportBtn, catLongBtn].forEach(btn => btn.addEventListener('click', () => {
+    catAirportBtn.classList.toggle('active', btn === catAirportBtn);
+    catLongBtn.classList.toggle('active', btn === catLongBtn);
+    currentCategory = btn.dataset.cat;
+    currentSubIdx = 0;
+    subBtn1.classList.add('active'); subBtn2.classList.remove('active');
+    applyLang(currentLang);
   }));
 
-  subBtn1.addEventListener('click', () => { subBtn1.classList.add('active'); subBtn2.classList.remove('active'); currentSubType = subBtn1.textContent; updateSummary(); });
-  subBtn2.addEventListener('click', () => { subBtn2.classList.add('active'); subBtn1.classList.remove('active'); currentSubType = subBtn2.textContent; updateSummary(); });
+  subBtn1.addEventListener('click', () => { currentSubIdx = 0; subBtn1.classList.add('active'); subBtn2.classList.remove('active'); updateSummary(); });
+  subBtn2.addEventListener('click', () => { currentSubIdx = 1; subBtn2.classList.add('active'); subBtn1.classList.remove('active'); updateSummary(); });
 
   addCarrierBtn.addEventListener('click', () => {
     const row = document.createElement('div');
@@ -964,6 +1233,12 @@ textarea.form-control { min-height: 70px; resize: vertical; }
     updateSummary();
   });
 
+  function getKoreanSubType() {
+    const isAirport = currentCategory === '공항 입국.출국 택시예약';
+    if (isAirport) return currentSubIdx === 0 ? '출국 예약' : '입국 예약';
+    return currentSubIdx === 0 ? '편도 예약' : '왕복 예약';
+  }
+
   function updateSummary() {
     const tStr = ampm.value + ' ' + hour.value + ':' + minute.value;
     timePreview.textContent = tStr;
@@ -977,7 +1252,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
     carrierTotal.textContent = '전체 캐리어 수량 ' + totalQty + '개';
     const carrierStr = details.length ? details.join(', ') + ' (총 ' + totalQty + '개)' : '없음 (0개)';
     summaryBox.textContent = [
-      '[' + currentCategory + ' / ' + currentSubType + ']', '',
+      '[' + currentCategory + ' / ' + getKoreanSubType() + ']', '',
       '1. 예약자 성명 : ' + custName.value.trim(),
       '2. 연락처 : ' + custPhone.value.trim(),
       '3. 차량 선택 : ' + carSelect.value,
@@ -1017,7 +1292,7 @@ textarea.form-control { min-height: 70px; resize: vertical; }
       try { document.execCommand('copy'); } catch (_) {}
       document.body.removeChild(ta);
     }
-    showToast('예약 정보가 복사되었습니다! 카카오톡에 붙여넣어 주세요.');
+    showToast((I18N[currentLang] || I18N.ko).copiedToast);
   });
 
   updateSummary();
